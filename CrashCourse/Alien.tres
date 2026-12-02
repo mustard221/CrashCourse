@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="SproutyDialogsDialogueData" format=3 uid="uid://6wmc85tfbhxv"]
+
+[ext_resource type="Script" uid="uid://cbjdca3iwlx36" path="res://addons/sprouty_dialogs/resources/dialogue_data.gd" id="1_8turd"]
+
+[resource]
+script = ExtResource("1_8turd")
+graph_data = {
+"EXAMPLE": {
+"dialogue_node_1": {
+"char_expand": true,
+"character": "AlienDude",
+"dialog_key": "EXAMPLE_DIALOG_1",
+"node_index": 1,
+"node_type": "dialogue_node",
+"offset": Vector2(340, -200),
+"portrait": "",
+"size": Vector2(250, 439),
+"to_dialog": "",
+"to_node": ["END"]
+},
+"start_node_1": {
+"node_index": 1,
+"node_type": "start_node",
+"offset": Vector2(20, -140),
+"size": Vector2(227, 97),
+"start_id": "EXAMPLE",
+"to_dialog": "",
+"to_node": ["dialogue_node_1"]
+}
+}
+}
+dialogs = {
+"EXAMPLE_DIALOG_1": {
+"default": "Hello",
+"en": ""
+}
+}
+characters = {
+"EXAMPLE": {
+"AlienDude": {
+"path": "res://AlienDude.tres",
+"uid": 4575469034675242011
+}
+}
+}
