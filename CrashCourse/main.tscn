@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://c7p0qqdxp7u8y"]
 
+[ext_resource type="Script" uid="uid://cmq5e53hwtrma" path="res://dialogue.gd" id="1_272bh"]
 [ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://dseyovb4xurar" path="res://player.tscn" id="2_h2yge"]
 [ext_resource type="Script" uid="uid://bbynjjlaox1hh" path="res://script/Button.gd" id="3_h2yge"]
 [ext_resource type="ArrayMesh" uid="uid://b2p3cdrcir74h" path="res://Alien creature by antoine1germ - L0jsnfmLng/alien-basemesh.obj" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://1mxdpoyob13n" path="res://addons/sprouty_dialogs/nodes/dialog_player.gd" id="5_7mycd"]
+[ext_resource type="Resource" uid="uid://6wmc85tfbhxv" path="res://Alien.tres" id="6_272bh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lquwl"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -29,6 +32,7 @@ material = SubResource("StandardMaterial3D_h2yge")
 [sub_resource type="BoxShape3D" id="BoxShape3D_l88ol"]
 
 [node name="main" type="Node3D" unique_id=15474282]
+script = ExtResource("1_272bh")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1810607674]
 environment = SubResource("Environment_272bh")
@@ -57,3 +61,18 @@ shape = SubResource("BoxShape3D_l88ol")
 [node name="AlienBasemesh" type="MeshInstance3D" parent="." unique_id=535566681]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.0067441165, 0, -0.7061634)
 mesh = ExtResource("4_1bvp3")
+
+[node name="DialogPlayer" type="Node" parent="." unique_id=2081281206]
+script = ExtResource("5_7mycd")
+_dialog_data_uid = 2222004419354016503
+_dialog_data_path = "res://Alien.tres"
+_dialog_file_name = "Alien"
+_dialog_data = ExtResource("6_272bh")
+_start_id = "EXAMPLE"
+autoplay = true
+free_on_end = true
+auto_advance = false
+text_reveal_skippable = true
+print_debug = false
+_ignore_dialog_box_display_override = false
+metadata/_custom_type_script = "uid://1mxdpoyob13n"
