@@ -3,10 +3,11 @@
 [ext_resource type="Script" uid="uid://cmq5e53hwtrma" path="res://dialogue.gd" id="1_272bh"]
 [ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://dseyovb4xurar" path="res://player.tscn" id="2_h2yge"]
-[ext_resource type="Script" uid="uid://bbynjjlaox1hh" path="res://script/Button.gd" id="3_h2yge"]
-[ext_resource type="ArrayMesh" uid="uid://b2p3cdrcir74h" path="res://Alien creature by antoine1germ - L0jsnfmLng/alien-basemesh.obj" id="4_1bvp3"]
 [ext_resource type="Script" uid="uid://1mxdpoyob13n" path="res://addons/sprouty_dialogs/nodes/dialog_player.gd" id="5_7mycd"]
 [ext_resource type="Resource" uid="uid://6wmc85tfbhxv" path="res://Alien.tres" id="6_272bh"]
+[ext_resource type="PackedScene" uid="uid://blo07l8d7k8h5" path="res://breathing_idle.tscn" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://dvijg08lxud2n" path="res://BeatButton3D.tscn" id="8_kek77"]
+[ext_resource type="AudioStream" uid="uid://c620rsrk0ic1b" path="res://music/Music-Beat 1 -3.ogg" id="10_4c57u"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lquwl"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -22,14 +23,10 @@ glow_enabled = true
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_l88ol"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
-transparency = 1
-blend_mode = 1
+[sub_resource type="BoxMesh" id="BoxMesh_xqvqk"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_l88ol"]
-material = SubResource("StandardMaterial3D_h2yge")
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_l88ol"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1n6pn"]
+albedo_color = Color(0.26147652, 0.26147655, 0.26147652, 1)
 
 [node name="main" type="Node3D" unique_id=15474282]
 script = ExtResource("1_272bh")
@@ -48,20 +45,6 @@ shadow_enabled = true
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=1684179455]
 mesh = SubResource("PlaneMesh_l88ol")
 
-[node name="Button" type="MeshInstance3D" parent="." unique_id=1723351995]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0.15415654, -0.46219695)
-mesh = SubResource("BoxMesh_l88ol")
-script = ExtResource("3_h2yge")
-
-[node name="Area3D" type="Area3D" parent="Button" unique_id=401387624]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Button/Area3D" unique_id=1163015757]
-shape = SubResource("BoxShape3D_l88ol")
-
-[node name="AlienBasemesh" type="MeshInstance3D" parent="." unique_id=535566681]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.0067441165, 0, -0.7061634)
-mesh = ExtResource("4_1bvp3")
-
 [node name="DialogPlayer" type="Node" parent="." unique_id=2081281206]
 script = ExtResource("5_7mycd")
 _dialog_data_uid = 2222004419354016503
@@ -75,4 +58,37 @@ auto_advance = false
 text_reveal_skippable = true
 print_debug = false
 _ignore_dialog_box_display_override = false
+AlienDude_ignore_display_override = false
 metadata/_custom_type_script = "uid://1mxdpoyob13n"
+
+[node name="Beatmaker" type="Node3D" parent="." unique_id=1404177999]
+
+[node name="BoardSurface" type="MeshInstance3D" parent="Beatmaker" unique_id=480399466]
+transform = Transform3D(1.2, 0, 0, 0, 0.05, 0, 0, 0, 0.8, 0, 0, -0.27214932)
+mesh = SubResource("BoxMesh_xqvqk")
+surface_material_override/0 = SubResource("StandardMaterial3D_1n6pn")
+
+[node name="SequenceManager" type="Node3D" parent="Beatmaker/BoardSurface" unique_id=39133389]
+
+[node name="Beat1" parent="Beatmaker" unique_id=617572233 instance=ExtResource("8_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.05, -0.24)
+
+[node name="AudioManager" type="Node3D" parent="." unique_id=2042400834]
+
+[node name="Timer_Beat" type="Timer" parent="AudioManager" unique_id=852152935]
+wait_time = 6.555
+
+[node name="Timer_Bass" type="Timer" parent="AudioManager" unique_id=158477761]
+wait_time = 6.555
+
+[node name="Timer_Synth" type="Timer" parent="AudioManager" unique_id=989057528]
+wait_time = 6.555
+
+[node name="Timer_Pad" type="Timer" parent="AudioManager" unique_id=1592745937]
+wait_time = 6.555
+
+[node name="Beat1" type="AudioStreamPlayer3D" parent="AudioManager" unique_id=1835283976]
+stream = ExtResource("10_4c57u")
+
+[node name="Alien" parent="." unique_id=1503073095 instance=ExtResource("8_5vw27")]
+transform = Transform3D(15, 0, 0, 0, 14.999948, -0.039691962, 0, 0.039691962, 14.999948, 0, 0.025264218, -0.62057084)
