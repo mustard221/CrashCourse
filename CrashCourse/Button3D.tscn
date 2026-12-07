@@ -12,6 +12,7 @@ size = Vector3(4.30336, 1.6348877, 4.238037)
 
 [node name="Area3D" type="Area3D" unique_id=617572233]
 script = ExtResource("1_gvryj")
+button_colour = null
 
 [node name="ButtonMesh" type="MeshInstance3D" parent="." unique_id=1272010515]
 transform = Transform3D(0.12, 0, 0, 0, 0.04, 0, 0, 0, 0.12, 0, 0, 0)

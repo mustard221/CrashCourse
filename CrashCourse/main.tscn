@@ -8,9 +8,10 @@
 [ext_resource type="Script" uid="uid://w232qnfid52n" path="res://sequence_manager.gd" id="6_4c57u"]
 [ext_resource type="Resource" uid="uid://6wmc85tfbhxv" path="res://Alien.tres" id="6_272bh"]
 [ext_resource type="AudioStream" uid="uid://cy280c1i5xxfj" path="res://music/Music-Beat 2 -4.ogg" id="7_4c57u"]
+[ext_resource type="PackedScene" uid="uid://cg6aj1mjjkf06" path="res://volume_control.tscn" id="7_xuqvo"]
 [ext_resource type="AudioStream" uid="uid://danpcbgpjx2m1" path="res://music/Music-Beat 3-2.ogg" id="8_1u8w0"]
-[ext_resource type="PackedScene" uid="uid://blo07l8d7k8h5" path="res://breathing_idle.tscn" id="8_5vw27"]
-[ext_resource type="PackedScene" uid="uid://dvijg08lxud2n" path="res://Button3D.tscn" id="8_kek77"]
+[ext_resource type="PackedScene" uid="uid://blo07l8d7k8h5" path="res://alien.tscn" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://dvijg08lxud2n" path="res://button3D.tscn" id="8_kek77"]
 [ext_resource type="AudioStream" uid="uid://cnh8dh2x1atws" path="res://music/Music-Beat 4-1.ogg" id="9_0odxb"]
 [ext_resource type="AudioStream" uid="uid://c620rsrk0ic1b" path="res://music/Music-Beat 1 -3.ogg" id="10_4c57u"]
 [ext_resource type="AudioStream" uid="uid://bd0mmh36d4g3d" path="res://music/Music-Bass 1-9.ogg" id="10_lswn8"]
@@ -25,6 +26,7 @@
 [ext_resource type="AudioStream" uid="uid://rtnoo7n7rddt" path="res://music/Music-Pad 2-6.ogg" id="19_0rl1p"]
 [ext_resource type="AudioStream" uid="uid://grfn4tpkeu4q" path="res://music/Music-Pad 3-7.ogg" id="20_ok6jj"]
 [ext_resource type="AudioStream" uid="uid://dgq1a2hrhe6cl" path="res://music/Music-Pad-4-8.ogg" id="21_facbu"]
+[ext_resource type="Script" uid="uid://b2xfq3oywlo6x" path="res://progression_manager.gd" id="27_a6jrf"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lquwl"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -45,6 +47,7 @@ albedo_color = Color(0.51007515, 0.51007515, 0.51007515, 1)
 material = SubResource("StandardMaterial3D_5vw27")
 
 [sub_resource type="BoxMesh" id="BoxMesh_xqvqk"]
+size = Vector3(1.4883423, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1n6pn"]
 albedo_color = Color(0.26147652, 0.26147655, 0.26147652, 1)
@@ -55,14 +58,44 @@ albedo_color = Color(1, 0.21960784, 1, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_1n6pn"]
 material = SubResource("StandardMaterial3D_2i3v7")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xqvqk"]
+transparency = 1
+albedo_color = Color(0.30588236, 1, 0.85882354, 0.043137256)
+emission_enabled = true
+emission = Color(0.6240892, 0.8834089, 0.99999994, 1)
+emission_energy_multiplier = 0.75
+
+[sub_resource type="BoxMesh" id="BoxMesh_l88ol"]
+material = SubResource("StandardMaterial3D_xqvqk")
+
 [sub_resource type="QuadMesh" id="QuadMesh_l88ol"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_8n4hb"]
 viewport_path = NodePath("DialogueViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xqvqk"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xuqvo"]
 resource_local_to_scene = true
+transparency = 1
 albedo_texture = SubResource("ViewportTexture_8n4hb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_a6jrf"]
+direction = Vector3(0, 1, 0)
+spread = 35.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.5
+gravity = Vector3(0, 0.5, 0)
+scale_min = 0.79999995
+scale_max = 1.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a6jrf"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.70980394, 0.70980394, 0.70980394, 0.41568628)
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_xuqvo"]
+material = SubResource("StandardMaterial3D_a6jrf")
+size = Vector2(0.1, 0.1)
 
 [node name="main" type="Node3D" unique_id=15474282]
 script = ExtResource("1_272bh")
@@ -83,10 +116,14 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, -0.12331098, -1.2335298)
 mesh = SubResource("PlaneMesh_l88ol")
 
 [node name="Beatmaker" type="Node3D" parent="." unique_id=1404177999]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73845994, 0.079797566, 0.26726615)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73845994, 0.079797566, -0.038261414)
+
+[node name="VolumeControl" parent="Beatmaker" unique_id=114390195 node_paths=PackedStringArray("audio_manager") instance=ExtResource("7_xuqvo")]
+transform = Transform3D(1, 0, 0, 0, 1.1924881e-08, 1, 0, -1, 1.1924881e-08, 1.1945865, 0.00535208, -0.8309888)
+audio_manager = NodePath("../../AudioManager")
 
 [node name="BoardSurface" type="MeshInstance3D" parent="Beatmaker" unique_id=480399466]
-transform = Transform3D(0.7, 0, 0, 0, 0.05, 0, 0, 0, 0.7, 0.8441062, -0.054872036, -0.8331963)
+transform = Transform3D(0.7, 0, 0, 0, 0.05, 0, 0, 0, 0.7, 0.7361625, -0.054872036, -0.8331963)
 mesh = SubResource("BoxMesh_xqvqk")
 surface_material_override/0 = SubResource("StandardMaterial3D_1n6pn")
 
@@ -99,59 +136,76 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6167587, 0)
 
 [node name="beatButton" parent="Beatmaker/BeatRow" unique_id=617572233 instance=ExtResource("8_kek77")]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0.6, 0.6, -1.05)
+button_colour = Color(0.9367728, 0.00076508644, 0.94504744, 1)
 
 [node name="beatButton2" parent="Beatmaker/BeatRow" unique_id=1991712279 instance=ExtResource("8_kek77")]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999998, 0, 0, 0, 1, 0.768, 0.6, -1.05)
+button_colour = Color(1, 0.3372549, 1, 1)
 
 [node name="beatButton3" parent="Beatmaker/BeatRow" unique_id=1687152113 instance=ExtResource("8_kek77")]
 transform = Transform3D(0.9999998, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0.9265919, 0.6, -1.05)
+button_colour = Color(1, 0.3372549, 1, 1)
 
 [node name="beatButton4" parent="Beatmaker/BeatRow" unique_id=1340682916 instance=ExtResource("8_kek77")]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.9999999, 0, 0, 0, 0.99999976, 1.0815086, 0.6, -1.05)
+button_colour = Color(1, 0.3372549, 1, 1)
 
 [node name="BassRow" type="Node3D" parent="Beatmaker" unique_id=1483075696]
 
 [node name="bassButton" parent="Beatmaker/BassRow" unique_id=289135941 instance=ExtResource("8_kek77")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.01, -0.896)
+button_colour = Color(0.3019608, 1, 1, 1)
 
 [node name="bassButton2" parent="Beatmaker/BassRow" unique_id=1127045256 instance=ExtResource("8_kek77")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7700767, -0.012118757, -0.8950748)
+button_colour = Color(0.3019608, 1, 1, 1)
 
 [node name="bassButton3" parent="Beatmaker/BassRow" unique_id=516414231 instance=ExtResource("8_kek77")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.929, -0.012, -0.896)
+button_colour = Color(0.3019608, 1, 1, 1)
 
 [node name="bassButton4" parent="Beatmaker/BassRow" unique_id=178417792 instance=ExtResource("8_kek77")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.085, -0.012, -0.895)
+button_colour = Color(0.3019608, 1, 1, 1)
 
 [node name="SynthRow" type="Node3D" parent="Beatmaker" unique_id=1816735539]
 
 [node name="synthButton" parent="Beatmaker/SynthRow" unique_id=1552734134 instance=ExtResource("8_kek77")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.60191995, -0.010735363, -0.7432003)
+button_colour = Color(1, 1, 0, 1)
 
 [node name="synthButton2" parent="Beatmaker/SynthRow" unique_id=1117856590 instance=ExtResource("8_kek77")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77222425, -0.009179831, -0.7424494)
+button_colour = Color(1, 1, 0, 1)
 
 [node name="synthButton3" parent="Beatmaker/SynthRow" unique_id=962758559 instance=ExtResource("8_kek77")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9310929, -0.009179831, -0.74375033)
+button_colour = Color(1, 1, 0, 1)
 
 [node name="synthButton4" parent="Beatmaker/SynthRow" unique_id=1219308108 instance=ExtResource("8_kek77")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0848922, -0.009179831, -0.74390316)
+button_colour = Color(1, 1, 0, 1)
 
 [node name="PadRow" type="Node3D" parent="Beatmaker" unique_id=751998722]
 
 [node name="padButton" parent="Beatmaker/PadRow" unique_id=470084976 instance=ExtResource("8_kek77")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6040145, -0.009999998, -0.5873084)
+button_colour = Color(0.1254902, 1, 0.047058824, 1)
 
 [node name="padButton2" parent="Beatmaker/PadRow" unique_id=505170478 instance=ExtResource("8_kek77")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7702163, -0.009179831, -0.59097195)
+button_colour = Color(0.1254902, 1, 0.047058824, 1)
 
 [node name="padButton3" parent="Beatmaker/PadRow" unique_id=1123940835 instance=ExtResource("8_kek77")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9324592, -0.011516929, -0.5880275)
+button_colour = Color(0.1254902, 1, 0.047058824, 1)
 
 [node name="padButton4" parent="Beatmaker/PadRow" unique_id=39898242 instance=ExtResource("8_kek77")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0897616, -0.011516929, -0.58996344)
+button_colour = Color(0.1254902, 1, 0.047058824, 1)
 
 [node name="LoopIndicators" type="Node3D" parent="Beatmaker" unique_id=943501216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16289985, -0.020285606, 0)
 
 [node name="BeatProgress" type="Node3D" parent="Beatmaker/LoopIndicators" unique_id=1490047163]
 
@@ -176,6 +230,22 @@ mesh = SubResource("BoxMesh_1n6pn")
 [node name="BarFill" type="MeshInstance3D" parent="Beatmaker/LoopIndicators/PadProgress" unique_id=1166354811]
 transform = Transform3D(0.2, 0, 0, 0, 0.05, 0, 0, 0, 0.04, 0.40491718, -0.034152105, -0.5956519)
 mesh = SubResource("BoxMesh_1n6pn")
+
+[node name="BeatRowHighlight" type="MeshInstance3D" parent="Beatmaker" unique_id=865231799]
+transform = Transform3D(0.6103514, 0, 0, 0, 0.120478004, 0, 0, 0, -0.13943925, 0.84499335, -0.022963285, -1.0469067)
+mesh = SubResource("BoxMesh_l88ol")
+
+[node name="BassRowHighlight" type="MeshInstance3D" parent="Beatmaker" unique_id=982107388]
+transform = Transform3D(0.6103514, 0, 0, 0, 0.120478004, 0, 0, 0, -0.13943925, 0.84499335, -0.022963285, -0.89551115)
+mesh = SubResource("BoxMesh_l88ol")
+
+[node name="SynthRowHighlight" type="MeshInstance3D" parent="Beatmaker" unique_id=1744022483]
+transform = Transform3D(0.6103514, 0, 0, 0, 0.120478004, 0, 0, 0, -0.13943925, 0.84499335, -0.022963285, -0.7429902)
+mesh = SubResource("BoxMesh_l88ol")
+
+[node name="MainHighlight" type="MeshInstance3D" parent="Beatmaker" unique_id=1367679942]
+transform = Transform3D(0.6103514, 0, 0, 0, 0.120478004, 0, 0, 0, -0.60095733, 0.84499335, -0.022963285, -0.8219696)
+mesh = SubResource("BoxMesh_l88ol")
 
 [node name="AudioManager" type="Node3D" parent="." unique_id=2042400834]
 script = ExtResource("6_0odxb")
@@ -252,12 +322,13 @@ vr_dialogue_panel = NodePath("../DialogueViewport/DialoguePanel")
 _dialog_data = ExtResource("6_272bh")
 _start_id = "EXAMPLE"
 autoplay = true
-free_on_end = true
+free_on_end = false
 auto_advance = false
 text_reveal_skippable = true
 print_debug = false
 _ignore_dialog_box_display_override = false
 AlienDude_ignore_display_override = false
+You_ignore_display_override = null
 _dialog_box_display_override = NodePath("../DialogueViewport/DialogueUI")
 metadata/_custom_type_script = "uid://1mxdpoyob13n"
 
@@ -275,6 +346,25 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="DialoguePanel" type="MeshInstance3D" parent="DialogueViewport" unique_id=1942386997]
-transform = Transform3D(0.9, 0, 0, 0, 0.4, 0, 0, 0, 1, 0, 1.1272339, -1.5933043)
+transform = Transform3D(0.9, 0, 0, 0, 0.4, 0, 0, 0, 1, 0, 1.0437587, -1.678147)
 mesh = SubResource("QuadMesh_l88ol")
-surface_material_override/0 = SubResource("StandardMaterial3D_xqvqk")
+surface_material_override/0 = SubResource("StandardMaterial3D_xuqvo")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=438304045]
+process_priority = 5
+transform = Transform3D(1, 0, 0, 0, 0.9676378, 0.25234348, 0, -0.25234348, 0.9676378, 0.06370464, 0.46703714, 0.10551266)
+current = true
+
+[node name="ProgressionManager" type="Node3D" parent="." unique_id=1227190029]
+script = ExtResource("27_a6jrf")
+
+[node name="SmokeEffect" type="GPUParticles3D" parent="." unique_id=571404368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.87811875)
+emitting = false
+amount = 40
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+trail_lifetime = 1.5
+process_material = SubResource("ParticleProcessMaterial_a6jrf")
+draw_pass_1 = SubResource("QuadMesh_xuqvo")

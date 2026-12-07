@@ -39,6 +39,7 @@ signal dialog_player_stop()
 @export_storage var _dialog_file_name: String = ""
 ##custom dialogue box
 @export var vr_dialogue_panel: MeshInstance3D
+
 #region === Editor Properties ================================================== 
 
 ## Dialogue data resource to play.
@@ -1168,7 +1169,8 @@ func _update_portrait(character_name: String, is_joining: bool) -> void:
 
 ## Handle when the dialog display starts for a character.
 func _on_dialog_display_starts() -> void:
-	pass
+	if is_instance_valid(vr_dialogue_panel):
+		vr_dialogue_panel.show()
 
 
 ## Handle when the dialog typing starts for a character.

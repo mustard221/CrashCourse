@@ -5,6 +5,49 @@
 [resource]
 script = ExtResource("1_8turd")
 graph_data = {
+"BASS_LESSON": {
+"dialogue_node_8": {
+"char_expand": true,
+"character": "AlienDude",
+"dialog_key": "BASS_LESSON_DIALOG_8",
+"node_index": 8,
+"node_type": "dialogue_node",
+"offset": Vector2(4396, 1456),
+"portrait": "",
+"size": Vector2(250, 439),
+"to_dialog": "",
+"to_node": ["signal_node_10"]
+},
+"signal_node_10": {
+"extra_args": [],
+"node_index": 10,
+"node_type": "signal_node",
+"offset": Vector2(4694, 1859),
+"signal_id": "UNLOCK_SYNTH",
+"size": Vector2(193, 213),
+"to_dialog": "",
+"to_node": ["END"]
+},
+"signal_node_7": {
+"extra_args": [],
+"node_index": 7,
+"node_type": "signal_node",
+"offset": Vector2(4160, 1380),
+"signal_id": "ALIEN_TALKING",
+"size": Vector2(182, 213),
+"to_dialog": "",
+"to_node": ["dialogue_node_8"]
+},
+"start_node_3": {
+"node_index": 3,
+"node_type": "start_node",
+"offset": Vector2(3880, 1360),
+"size": Vector2(227, 87),
+"start_id": "BASS_LESSON",
+"to_dialog": "",
+"to_node": ["signal_node_7"]
+}
+},
 "EXAMPLE": {
 "dialogue_node_1": {
 "char_expand": true,
@@ -52,43 +95,288 @@ graph_data = {
 "portrait": "",
 "size": Vector2(250, 453),
 "to_dialog": "",
+"to_node": ["dialogue_node_5"]
+},
+"dialogue_node_5": {
+"char_expand": true,
+"character": "You",
+"dialog_key": "EXAMPLE_DIALOG_5",
+"node_index": 5,
+"node_type": "dialogue_node",
+"offset": Vector2(1740, 820),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["signal_node_1"]
+},
+"signal_node_1": {
+"extra_args": [],
+"node_index": 1,
+"node_type": "signal_node",
+"offset": Vector2(2060, 1280),
+"signal_id": "REVEAL_BEATMAKER",
+"size": Vector2(182, 213),
+"to_dialog": "",
+"to_node": ["signal_node_3"]
+},
+"signal_node_2": {
+"extra_args": [],
+"node_index": 2,
+"node_type": "signal_node",
+"offset": Vector2(40, -120),
+"signal_id": "ALIEN_TALKING",
+"size": Vector2(182, 213),
+"to_dialog": "",
+"to_node": ["dialogue_node_1"]
+},
+"signal_node_3": {
+"extra_args": [],
+"node_index": 3,
+"node_type": "signal_node",
+"offset": Vector2(2320, 1180),
+"signal_id": "ALIEN_IDLE",
+"size": Vector2(182, 213),
+"to_dialog": "RHYTHM_LESSON",
 "to_node": ["END"]
 },
 "start_node_1": {
 "node_index": 1,
 "node_type": "start_node",
-"offset": Vector2(20, -140),
-"size": Vector2(227, 51),
+"offset": Vector2(-260, -120),
+"size": Vector2(227, 87),
 "start_id": "EXAMPLE",
 "to_dialog": "",
-"to_node": ["dialogue_node_1"]
+"to_node": ["signal_node_2"]
+}
+},
+"MAIN_LESSON": {
+"dialogue_node_10": {
+"char_expand": true,
+"character": "AlienDude",
+"dialog_key": "MAIN_LESSON_DIALOG_10",
+"node_index": 10,
+"node_type": "dialogue_node",
+"offset": Vector2(5900, 1740),
+"portrait": "",
+"size": Vector2(250, 439),
+"to_dialog": "",
+"to_node": ["signal_node_12"]
+},
+"signal_node_12": {
+"extra_args": [],
+"node_index": 12,
+"node_type": "signal_node",
+"offset": Vector2(6308, 2142),
+"signal_id": "MAIN_END",
+"size": Vector2(193, 213),
+"to_dialog": "",
+"to_node": ["END"]
+},
+"signal_node_9": {
+"extra_args": [],
+"node_index": 9,
+"node_type": "signal_node",
+"offset": Vector2(5620, 1860),
+"signal_id": "ALIEN_TALKING",
+"size": Vector2(182, 213),
+"to_dialog": "",
+"to_node": ["dialogue_node_10"]
+},
+"start_node_5": {
+"node_index": 5,
+"node_type": "start_node",
+"offset": Vector2(5300, 1980),
+"size": Vector2(227, 87),
+"start_id": "MAIN_LESSON",
+"to_dialog": "",
+"to_node": ["signal_node_9"]
+}
+},
+"RHYTHM_LESSON": {
+"dialogue_node_6": {
+"char_expand": true,
+"character": "AlienDude",
+"dialog_key": "RHYTHM_LESSON_DIALOG_6",
+"node_index": 6,
+"node_type": "dialogue_node",
+"offset": Vector2(3180, 1200),
+"portrait": "",
+"size": Vector2(250, 439),
+"to_dialog": "",
+"to_node": ["dialogue_node_7"]
+},
+"dialogue_node_7": {
+"char_expand": true,
+"character": "You",
+"dialog_key": "RHYTHM_LESSON_DIALOG_7",
+"node_index": 7,
+"node_type": "dialogue_node",
+"offset": Vector2(3520, 1300),
+"portrait": "",
+"size": Vector2(250, 439),
+"to_dialog": "",
+"to_node": ["signal_node_5"]
+},
+"signal_node_4": {
+"extra_args": [],
+"node_index": 4,
+"node_type": "signal_node",
+"offset": Vector2(2920, 1160),
+"signal_id": "ALIEN_TALKING",
+"size": Vector2(182, 213),
+"to_dialog": "",
+"to_node": ["dialogue_node_6"]
+},
+"signal_node_5": {
+"extra_args": [],
+"node_index": 5,
+"node_type": "signal_node",
+"offset": Vector2(3840, 1700),
+"signal_id": "UNLOCK_BASS",
+"size": Vector2(182, 213),
+"to_dialog": "",
+"to_node": ["signal_node_8"]
+},
+"signal_node_8": {
+"extra_args": [],
+"node_index": 8,
+"node_type": "signal_node",
+"offset": Vector2(4080, 1760),
+"signal_id": "ALIEN_IDLE",
+"size": Vector2(182, 213),
+"to_dialog": "RHYTHM_LESSON",
+"to_node": ["END"]
+},
+"start_node_2": {
+"node_index": 2,
+"node_type": "start_node",
+"offset": Vector2(2580, 1020),
+"size": Vector2(227, 87),
+"start_id": "RHYTHM_LESSON",
+"to_dialog": "",
+"to_node": ["signal_node_4"]
+}
+},
+"SYNTH_LESSON": {
+"dialogue_node_9": {
+"char_expand": true,
+"character": "AlienDude",
+"dialog_key": "SYNTH_LESSON_DIALOG_9",
+"node_index": 9,
+"node_type": "dialogue_node",
+"offset": Vector2(5181, 1427),
+"portrait": "",
+"size": Vector2(250, 439),
+"to_dialog": "",
+"to_node": ["signal_node_11"]
+},
+"signal_node_11": {
+"extra_args": [],
+"node_index": 11,
+"node_type": "signal_node",
+"offset": Vector2(5480, 1600),
+"signal_id": "UNLOCK_MAIN",
+"size": Vector2(193, 213),
+"to_dialog": "",
+"to_node": ["END"]
+},
+"signal_node_6": {
+"extra_args": [],
+"node_index": 6,
+"node_type": "signal_node",
+"offset": Vector2(4979, 1464),
+"signal_id": "ALIEN_TALKING",
+"size": Vector2(182, 213),
+"to_dialog": "",
+"to_node": ["dialogue_node_9"]
+},
+"start_node_4": {
+"node_index": 4,
+"node_type": "start_node",
+"offset": Vector2(4676, 1502),
+"size": Vector2(227, 87),
+"start_id": "SYNTH_LESSON",
+"to_dialog": "",
+"to_node": ["signal_node_6"]
 }
 }
 }
 dialogs = {
+"BASS_LESSON_DIALOG_8": {
+"default": "banana",
+"en": ""
+},
 "EXAMPLE_DIALOG_1": {
-"": "",
 "default": "Greetings earthling!",
 "en": ""
 },
 "EXAMPLE_DIALOG_2": {
-"": "",
 "default": "I have come to earth on a very important mission.",
 "en": ""
 },
 "EXAMPLE_DIALOG_3": {
-"": "",
 "default": "I have heard tales of the strange concept of... \"music\". I yearn to learn more of this.",
 "en": ""
 },
 "EXAMPLE_DIALOG_4": {
-"": "",
-"default": "I believe that you can be of assistance to me.",
+"default": "I have constructed a device based on my findings here on earth, I believe that you can be of assistance to me.",
+"en": ""
+},
+"EXAMPLE_DIALOG_5": {
+"default": "Hm, I'll try see what I can do!",
+"en": ""
+},
+"MAIN_LESSON_DIALOG_10": {
+"default": "banana",
+"en": ""
+},
+"RHYTHM_LESSON_DIALOG_6": {
+"default": "banana joe !",
+"en": ""
+},
+"RHYTHM_LESSON_DIALOG_7": {
+"default": "YES!",
+"en": ""
+},
+"SYNTH_LESSON_DIALOG_9": {
+"default": "banana",
 "en": ""
 }
 }
 characters = {
+"BASS_LESSON": {
+"AlienDude": {
+"path": "res://AlienDude.tres",
+"uid": 4575469034675242011
+}
+},
 "EXAMPLE": {
+"AlienDude": {
+"path": "res://AlienDude.tres",
+"uid": 4575469034675242011
+},
+"You": {
+"path": "res://You.tres",
+"uid": 3449239833824728362
+}
+},
+"MAIN_LESSON": {
+"AlienDude": {
+"path": "res://AlienDude.tres",
+"uid": 4575469034675242011
+}
+},
+"RHYTHM_LESSON": {
+"AlienDude": {
+"path": "res://AlienDude.tres",
+"uid": 4575469034675242011
+},
+"You": {
+"path": "res://You.tres",
+"uid": 3449239833824728362
+}
+},
+"SYNTH_LESSON": {
 "AlienDude": {
 "path": "res://AlienDude.tres",
 "uid": 4575469034675242011

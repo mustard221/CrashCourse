@@ -2,6 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://bd18gkuji3wgy" path="res://Alien creature by antoine1germ - L0jsnfmLng/Breathing Idle.fbx" id="1_e2wcg"]
 [ext_resource type="Animation" uid="uid://csrejpt2p7vyc" path="res://idle.res" id="2_5cog1"]
+[ext_resource type="Script" uid="uid://cy1lc7ck0jss0" path="res://alien.gd" id="2_g5epv"]
+[ext_resource type="Animation" uid="uid://cjre5ymtxxmwo" path="res://talking.res" id="3_g0wom"]
+[ext_resource type="Animation" uid="uid://kvxxssfsw1a2" path="res://Alien creature by antoine1germ - L0jsnfmLng/dance.res" id="3_t57a7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5vw27"]
 albedo_color = Color(0, 0, 0, 1)
@@ -14,7 +17,18 @@ _data = {
 &"mixamo_com": ExtResource("2_5cog1")
 }
 
-[node name="Breathing Idle" unique_id=1503073095 instance=ExtResource("1_e2wcg")]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c23s2"]
+_data = {
+&"dance": ExtResource("3_t57a7")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5cog1"]
+_data = {
+&"talking": ExtResource("3_g0wom")
+}
+
+[node name="Alien" unique_id=1503073095 instance=ExtResource("1_e2wcg")]
+script = ExtResource("2_g5epv")
 
 [node name="Skeleton3D" parent="." index="0" unique_id=1320048510]
 bones/0/position = Vector3(-1.0348685e-05, 0.0054125977, 7.289238e-05)
@@ -67,4 +81,6 @@ surface_material_override/0 = SubResource("StandardMaterial3D_kek77")
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=1974554490]
 libraries/ = SubResource("AnimationLibrary_g0wom")
+libraries/dancing = SubResource("AnimationLibrary_c23s2")
+libraries/talking = SubResource("AnimationLibrary_5cog1")
 autoplay = &"mixamo_com"

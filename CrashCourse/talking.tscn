@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bpeb3rxr4d046"]
+
+[ext_resource type="PackedScene" uid="uid://dmvfbc5xfhbps" path="res://Alien creature by antoine1germ - L0jsnfmLng/Talking.fbx" id="1_0ltgo"]
+[ext_resource type="Animation" uid="uid://cjre5ymtxxmwo" path="res://talking.res" id="2_b3qq4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ivlsq"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b3qq4"]
+albedo_color = Color(0.24705882, 1, 0.23921569, 1)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d0m73"]
+_data = {
+&"mixamo_com": ExtResource("2_b3qq4")
+}
+
+[node name="Talking" unique_id=894062631 instance=ExtResource("1_0ltgo")]
+
+[node name="Skeleton3D" parent="." index="0" unique_id=125500140]
+bones/0/position = Vector3(-3.456171e-05, 0.005362934, 7.917837e-05)
+bones/0/rotation = Quaternion(-0.018643549, -0.01937828, -0.025960132, 0.99930125)
+bones/1/rotation = Quaternion(-0.022289414, 0.020789662, -0.025831385, 0.9992016)
+bones/2/rotation = Quaternion(0.027854998, 0.0009328012, 0.011791384, 0.999542)
+bones/3/rotation = Quaternion(0.027801223, 0.0011542301, 0.011898301, 0.999542)
+bones/4/rotation = Quaternion(0.0055240057, 0.0012719582, -0.010335795, 0.99993056)
+bones/5/rotation = Quaternion(-0.019324478, -0.051169593, 0.06777419, 0.9962003)
+bones/7/rotation = Quaternion(-0.56908, -0.40967065, 0.6169735, -0.35729775)
+bones/8/rotation = Quaternion(0.45584744, 0.1554035, 0.09295626, 0.87144256)
+bones/9/rotation = Quaternion(0.019320156, 0.00066683727, 0.1675892, 0.98566747)
+bones/10/rotation = Quaternion(0.049902827, -0.07998713, 0.15902077, 0.9827636)
+bones/11/rotation = Quaternion(0.16362154, 0.050682973, 0.092197195, 0.98089707)
+bones/12/rotation = Quaternion(0.032124452, -0.03150823, -0.5210453, 0.8523421)
+bones/13/rotation = Quaternion(-0.0028769642, -0.031789366, 0.1807363, 0.9830135)
+bones/15/rotation = Quaternion(0.23301013, -0.034501754, -0.23140723, 0.9439103)
+bones/16/rotation = Quaternion(0.274117, -0.00046490587, -0.014242335, 0.9615908)
+bones/17/rotation = Quaternion(0.21880576, 5.3721495e-05, -0.016081968, 0.975636)
+bones/19/rotation = Quaternion(0.29433367, -0.05459235, -0.23400103, 0.92500323)
+bones/20/rotation = Quaternion(0.31446436, -4.3772157e-08, -0.021939317, 0.9490157)
+bones/21/rotation = Quaternion(0.29772317, -1.2365492e-08, -0.020771293, 0.95442635)
+bones/23/rotation = Quaternion(0.5820385, -0.40154135, 0.59760964, 0.37796625)
+bones/24/rotation = Quaternion(0.45906663, -0.08736766, -0.054770846, 0.88239735)
+bones/25/rotation = Quaternion(0.012598994, -0.00025463058, -0.11980131, 0.9927179)
+bones/26/rotation = Quaternion(0.06512836, 0.07387001, -0.19659822, 0.9755259)
+bones/27/rotation = Quaternion(0.16762446, -0.061948054, -0.1883668, 0.9657031)
+bones/28/rotation = Quaternion(0.03867535, 0.017642517, 0.52787346, 0.8482586)
+bones/29/rotation = Quaternion(-0.010591269, 0.010102647, -0.20647289, 0.97834283)
+bones/31/rotation = Quaternion(0.2157854, 0.027565695, 0.21315382, 0.9524927)
+bones/32/rotation = Quaternion(0.19944924, 1.3416868e-08, 0.0104060555, 0.979853)
+bones/33/rotation = Quaternion(0.18350145, 1.5308615e-08, 0.0095740445, 0.98297286)
+bones/35/rotation = Quaternion(0.2626058, 0.04569556, 0.21619995, 0.9392592)
+bones/36/rotation = Quaternion(0.26652235, 6.441769e-08, 0.018357815, 0.9636539)
+bones/37/rotation = Quaternion(0.24603456, 1.3402314e-08, 0.016946644, 0.96911293)
+bones/39/rotation = Quaternion(0.09120464, 0.08595105, 0.9920422, -0.012103271)
+bones/40/rotation = Quaternion(-0.25798902, -0.0732345, 0.09893397, 0.9582748)
+bones/41/rotation = Quaternion(0.6092833, -0.21012104, 0.056110736, 0.7625449)
+bones/42/rotation = Quaternion(0.2964085, 0.18960273, -0.03926258, 0.93522793)
+bones/44/rotation = Quaternion(-0.047821514, 0.09031807, 0.9945301, 0.021582693)
+bones/45/rotation = Quaternion(-0.18995218, 0.08220409, -0.042279147, 0.97743195)
+bones/46/rotation = Quaternion(0.56778663, 0.087647185, -0.012994851, 0.8183933)
+bones/47/rotation = Quaternion(0.29033992, -0.19384694, 0.04048085, 0.93620914)
+
+[node name="alien_Remeshed_004" parent="Skeleton3D" index="0" unique_id=813562149]
+surface_material_override/0 = SubResource("StandardMaterial3D_ivlsq")
+
+[node name="alien_Remeshed_003_Remeshed" parent="Skeleton3D" index="1" unique_id=1503937612]
+surface_material_override/0 = SubResource("StandardMaterial3D_b3qq4")
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1466249634]
+libraries/ = SubResource("AnimationLibrary_d0m73")
+autoplay = &"mixamo_com"

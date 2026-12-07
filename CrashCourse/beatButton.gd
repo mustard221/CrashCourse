@@ -1,9 +1,13 @@
 extends XRToolsInteractableArea
-class_name BeatButton3D
 
 signal activated(button)
 
 var is_active := false
+var is_unlocked := false
+var original_scale: Vector3
+var button_material: StandardMaterial3D
+
+@export var button_colour: Color = Color.WHITE
 
 @onready var button_mesh: MeshInstance3D = $ButtonMesh
 
@@ -11,6 +15,11 @@ func _ready():
 	pointer_event.connect(_on_pointer_event)
 	input_event.connect(_on_input_event)
 	original_scale = scale
+	button_material = StandardMaterial3D.new()
+	button_material.albedo_color = button_colour
+	button_material.metallic = 0.25
+	button_material.roughness = 0.35
+	button_mesh.material_override = button_material
 	update_visual()
 
 func _on_input_event(
@@ -25,26 +34,35 @@ func _on_input_event(
 			activate()
 
 func activate():
+	if not is_unlocked:
+		return
+
 	activated.emit(self)
+func set_unlocked(value: bool):
+	is_unlocked = value
+	# Control XR ray interaction
+	input_ray_pickable = value
+	update_visual()
 
 func set_active(value: bool):
 	is_active = value
 	update_visual()
 
 func update_visual():
-	var material := StandardMaterial3D.new()
-
 	if is_active:
-		material.albedo_color = Color.GREEN
-		material.emission_enabled = true
-		material.emission = Color.GREEN
+		button_material.albedo_color = button_colour.lightened(0.3)
+		button_material.emission_enabled = true
+		button_material.emission = button_colour
+		button_material.emission_energy_multiplier = 0.5
+	elif is_unlocked:
+		button_material.albedo_color = Color.DARK_GRAY
+		button_material.emission_enabled = false
 	else:
-		material.albedo_color = Color.DARK_GRAY
-
-	button_mesh.material_override = material
-
-var original_scale: Vector3
+		button_material.albedo_color = Color(0.12, 0.12, 0.12)
+		button_material.emission_enabled = false
 
 func _on_pointer_event(event):
+	if not is_unlocked:
+		return
 	if event.event_type == XRToolsPointerEvent.Type.PRESSED:
 		activate()
