@@ -1,31 +1,31 @@
 extends Node3D
 
 @onready var beat_buttons = [
-	$"../BeatRow/Beat1",
-	$"../BeatRow/Beat2",
-	$"../BeatRow/Beat3",
-	$"../BeatRow/Beat4"
+	$"../BeatRow/beatButton",
+	$"../BeatRow/beatButton2",
+	$"../BeatRow/beatButton3",
+	$"../BeatRow/beatButton4"
 ]
 
 @onready var bass_buttons = [
-	$"../BassRow/Bass1",
-	$"../BassRow/Bass2",
-	$"../BassRow/Bass3",
-	$"../BassRow/Bass4"
+	$"../BassRow/bassButton",
+	$"../BassRow/bassButton2",
+	$"../BassRow/bassButton3",
+	$"../BassRow/bassButton4"
 ]
 
 @onready var synth_buttons = [
-	$"../SynthRow/Synth1",
-	$"../SynthRow/Synth2",
-	$"../SynthRow/Synth3",
-	$"../SynthRow/Synth4"
+	$"../SynthRow/synthButton",
+	$"../SynthRow/synthButton2",
+	$"../SynthRow/synthButton3",
+	$"../SynthRow/synthButton4"
 ]
 
 @onready var pad_buttons = [
-	$"../PadRow/Pad1",
-	$"../PadRow/Pad2",
-	$"../PadRow/Pad3",
-	$"../PadRow/Pad4"
+	$"../PadRow/padButton",
+	$"../PadRow/padButton2",
+	$"../PadRow/padButton3",
+	$"../PadRow/padButton4"
 ]
 
 var button_rows = []

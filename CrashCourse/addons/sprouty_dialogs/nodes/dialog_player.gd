@@ -37,7 +37,8 @@ signal dialog_player_stop()
 @export_storage var _dialog_data_path: String = ""
 ## Name of the dialogue data file being played.
 @export_storage var _dialog_file_name: String = ""
-
+##custom dialogue box
+@export var vr_dialogue_panel: MeshInstance3D
 #region === Editor Properties ================================================== 
 
 ## Dialogue data resource to play.
@@ -1084,6 +1085,11 @@ func _update_dialog_box(character_name: String) -> void:
 		dialog_box.option_selected.connect(_on_option_selected)
 	
 	_current_dialog_box = dialog_box
+	if not dialog_box.dialog_ends.is_connected(_on_vr_dialog_ended):
+		dialog_box.dialog_ends.connect(_on_vr_dialog_ended)
+func _on_vr_dialog_ended() -> void:
+	if is_instance_valid(vr_dialogue_panel):
+		vr_dialogue_panel.hide()
 
 
 ## Set dialog box settings from tag data

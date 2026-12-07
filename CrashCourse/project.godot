@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="CrashCourse"
-run/main_scene="uid://dloieo6trxah0"
+run/main_scene="uid://c7p0qqdxp7u8y"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
@@ -78,7 +78,7 @@ text/skip/allow_skip_text_reveal=true
 text/skip/can_skip_delay=0.1
 text/skip/continue_delay=0.1
 text/auto_advance/auto_advance_enabled_at_start=true
-text/auto_advance/auto_advance_delay=1.0
+text/auto_advance/auto_advance_delay=1.5
 translation/enable_translations=false
 translation/csv_files/use_csv_files=false
 translation/csv_files/csv_translations_folder=""

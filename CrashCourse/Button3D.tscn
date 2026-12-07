@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dvijg08lxud2n"]
 
+[ext_resource type="Script" uid="uid://bvj534agudlmo" path="res://beatButton.gd" id="1_gvryj"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_l88ol"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xqvqk"]
@@ -7,7 +9,8 @@ albedo_color = Color(0.29411766, 1, 1, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1n6pn"]
 
-[node name="Node3D" type="Area3D" unique_id=617572233]
+[node name="Area3D" type="Area3D" unique_id=617572233]
+script = ExtResource("1_gvryj")
 
 [node name="ButtonMesh" type="MeshInstance3D" parent="." unique_id=1272010515]
 transform = Transform3D(0.12, 0, 0, 0, 0.04, 0, 0, 0, 0.12, 0, 0, 0)

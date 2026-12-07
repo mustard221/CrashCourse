@@ -4,9 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://dseyovb4xurar" path="res://player.tscn" id="2_h2yge"]
 [ext_resource type="Script" uid="uid://1mxdpoyob13n" path="res://addons/sprouty_dialogs/nodes/dialog_player.gd" id="5_7mycd"]
+[ext_resource type="Script" uid="uid://w232qnfid52n" path="res://sequence_manager.gd" id="6_4c57u"]
 [ext_resource type="Resource" uid="uid://6wmc85tfbhxv" path="res://Alien.tres" id="6_272bh"]
 [ext_resource type="PackedScene" uid="uid://blo07l8d7k8h5" path="res://breathing_idle.tscn" id="8_5vw27"]
-[ext_resource type="PackedScene" uid="uid://dvijg08lxud2n" path="res://BeatButton3D.tscn" id="8_kek77"]
+[ext_resource type="PackedScene" uid="uid://dvijg08lxud2n" path="res://Button3D.tscn" id="8_kek77"]
 [ext_resource type="AudioStream" uid="uid://c620rsrk0ic1b" path="res://music/Music-Beat 1 -3.ogg" id="10_4c57u"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lquwl"]
@@ -21,12 +22,25 @@ background_mode = 2
 sky = SubResource("Sky_7mycd")
 glow_enabled = true
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5vw27"]
+albedo_color = Color(0.51007515, 0.51007515, 0.51007515, 1)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_l88ol"]
+material = SubResource("StandardMaterial3D_5vw27")
 
 [sub_resource type="BoxMesh" id="BoxMesh_xqvqk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1n6pn"]
 albedo_color = Color(0.26147652, 0.26147655, 0.26147652, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_l88ol"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_8n4hb"]
+viewport_path = NodePath("DialogueViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xqvqk"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_8n4hb")
 
 [node name="main" type="Node3D" unique_id=15474282]
 script = ExtResource("1_272bh")
@@ -43,35 +57,77 @@ shadow_enabled = true
 [node name="XROrigin3D" parent="." unique_id=520470643 instance=ExtResource("2_h2yge")]
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=1684179455]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, -0.12331098, -1.2335298)
 mesh = SubResource("PlaneMesh_l88ol")
 
-[node name="DialogPlayer" type="Node" parent="." unique_id=2081281206]
-script = ExtResource("5_7mycd")
-_dialog_data_uid = 2222004419354016503
-_dialog_data_path = "res://Alien.tres"
-_dialog_file_name = "Alien"
-_dialog_data = ExtResource("6_272bh")
-_start_id = "EXAMPLE"
-autoplay = true
-free_on_end = true
-auto_advance = false
-text_reveal_skippable = true
-print_debug = false
-_ignore_dialog_box_display_override = false
-AlienDude_ignore_display_override = false
-metadata/_custom_type_script = "uid://1mxdpoyob13n"
-
 [node name="Beatmaker" type="Node3D" parent="." unique_id=1404177999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62551755, -0.044614553, 0.24075663)
 
 [node name="BoardSurface" type="MeshInstance3D" parent="Beatmaker" unique_id=480399466]
-transform = Transform3D(1.2, 0, 0, 0, 0.05, 0, 0, 0, 0.8, 0, 0, -0.27214932)
+transform = Transform3D(0.7, 0, 0, 0, 0.05, 0, 0, 0, 0.7, 0.8441062, -0.054872036, -0.8331963)
 mesh = SubResource("BoxMesh_xqvqk")
 surface_material_override/0 = SubResource("StandardMaterial3D_1n6pn")
 
-[node name="SequenceManager" type="Node3D" parent="Beatmaker/BoardSurface" unique_id=39133389]
+[node name="SequenceManager" type="Node3D" parent="Beatmaker" unique_id=39133389]
+transform = Transform3D(0.84538054, -0.024757475, -0.12023774, 0.121971995, 0.027209172, -0.49803156, 0.52005243, 0.033863377, 0.31226188, 0.9578192, -0.054872036, -0.9373106)
+script = ExtResource("6_4c57u")
 
-[node name="Beat1" parent="Beatmaker" unique_id=617572233 instance=ExtResource("8_kek77")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.05, -0.24)
+[node name="BeatRow" type="Node3D" parent="Beatmaker" unique_id=412531635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6167587, 0)
+
+[node name="beatButton" parent="Beatmaker/BeatRow" unique_id=617572233 instance=ExtResource("8_kek77")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0.6, 0.6, -1.05)
+
+[node name="beatButton2" parent="Beatmaker/BeatRow" unique_id=1991712279 instance=ExtResource("8_kek77")]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999998, 0, 0, 0, 1, 0.768, 0.6, -1.05)
+
+[node name="beatButton3" parent="Beatmaker/BeatRow" unique_id=1687152113 instance=ExtResource("8_kek77")]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0.9265919, 0.6, -1.05)
+
+[node name="beatButton4" parent="Beatmaker/BeatRow" unique_id=1340682916 instance=ExtResource("8_kek77")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.9999999, 0, 0, 0, 0.99999976, 1.0815086, 0.6, -1.05)
+
+[node name="BassRow" type="Node3D" parent="Beatmaker" unique_id=1483075696]
+
+[node name="bassButton" parent="Beatmaker/BassRow" unique_id=289135941 instance=ExtResource("8_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.01, -0.896)
+
+[node name="bassButton2" parent="Beatmaker/BassRow" unique_id=1127045256 instance=ExtResource("8_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7700767, -0.012118757, -0.8950748)
+
+[node name="bassButton3" parent="Beatmaker/BassRow" unique_id=516414231 instance=ExtResource("8_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.929, -0.012, -0.896)
+
+[node name="bassButton4" parent="Beatmaker/BassRow" unique_id=178417792 instance=ExtResource("8_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.085, -0.012, -0.895)
+
+[node name="SynthRow" type="Node3D" parent="Beatmaker" unique_id=1816735539]
+
+[node name="synthButton" parent="Beatmaker/SynthRow" unique_id=1552734134 instance=ExtResource("8_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.60191995, 0, -0.7432003)
+
+[node name="synthButton2" parent="Beatmaker/SynthRow" unique_id=1117856590 instance=ExtResource("8_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77222425, 0, -0.7424494)
+
+[node name="synthButton3" parent="Beatmaker/SynthRow" unique_id=962758559 instance=ExtResource("8_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9310929, 0, -0.74375033)
+
+[node name="synthButton4" parent="Beatmaker/SynthRow" unique_id=1219308108 instance=ExtResource("8_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0848922, 0, -0.74390316)
+
+[node name="PadRow" type="Node3D" parent="Beatmaker" unique_id=751998722]
+
+[node name="padButton" parent="Beatmaker/PadRow" unique_id=470084976 instance=ExtResource("8_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6040145, -0.009999998, -0.5873084)
+
+[node name="padButton2" parent="Beatmaker/PadRow" unique_id=505170478 instance=ExtResource("8_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7702163, 0, -0.59097195)
+
+[node name="padButton3" parent="Beatmaker/PadRow" unique_id=1123940835 instance=ExtResource("8_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9324592, 0, -0.5880275)
+
+[node name="padButton4" parent="Beatmaker/PadRow" unique_id=39898242 instance=ExtResource("8_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0897616, 0, -0.58996344)
 
 [node name="AudioManager" type="Node3D" parent="." unique_id=2042400834]
 
@@ -91,4 +147,40 @@ wait_time = 6.555
 stream = ExtResource("10_4c57u")
 
 [node name="Alien" parent="." unique_id=1503073095 instance=ExtResource("8_5vw27")]
-transform = Transform3D(15, 0, 0, 0, 14.999948, -0.039691962, 0, 0.039691962, 14.999948, 0, 0.025264218, -0.62057084)
+transform = Transform3D(80, 0, 0, 0, 79.99972, -0.21169044, 0, 0.21169044, 79.99972, 0, -0.11901641, -1.8855094)
+
+[node name="DialogPlayer" type="Node" parent="." unique_id=2081281206 node_paths=PackedStringArray("vr_dialogue_panel", "_dialog_box_display_override")]
+script = ExtResource("5_7mycd")
+_dialog_data_uid = 2222004419354016503
+_dialog_data_path = "res://Alien.tres"
+_dialog_file_name = "Alien"
+vr_dialogue_panel = NodePath("../DialogueViewport/DialoguePanel")
+_dialog_data = ExtResource("6_272bh")
+_start_id = "EXAMPLE"
+autoplay = true
+free_on_end = true
+auto_advance = false
+text_reveal_skippable = true
+print_debug = false
+_ignore_dialog_box_display_override = false
+AlienDude_ignore_display_override = false
+_dialog_box_display_override = NodePath("../DialogueViewport/DialogueUI")
+metadata/_custom_type_script = "uid://1mxdpoyob13n"
+
+[node name="DialogueViewport" type="SubViewport" parent="." unique_id=413702009]
+transparent_bg = true
+size = Vector2i(1052, 512)
+render_target_update_mode = 4
+
+[node name="DialogueUI" type="Control" parent="DialogueViewport" unique_id=467345144]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialoguePanel" type="MeshInstance3D" parent="DialogueViewport" unique_id=1942386997]
+transform = Transform3D(0.9, 0, 0, 0, 0.4, 0, 0, 0, 1, 0, 1.1272339, -1.5933043)
+mesh = SubResource("QuadMesh_l88ol")
+surface_material_override/0 = SubResource("StandardMaterial3D_xqvqk")
