@@ -4,11 +4,27 @@
 [ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://dseyovb4xurar" path="res://player.tscn" id="2_h2yge"]
 [ext_resource type="Script" uid="uid://1mxdpoyob13n" path="res://addons/sprouty_dialogs/nodes/dialog_player.gd" id="5_7mycd"]
+[ext_resource type="Script" uid="uid://bah6ktw80p6rx" path="res://audio_manager.gd" id="6_0odxb"]
 [ext_resource type="Script" uid="uid://w232qnfid52n" path="res://sequence_manager.gd" id="6_4c57u"]
 [ext_resource type="Resource" uid="uid://6wmc85tfbhxv" path="res://Alien.tres" id="6_272bh"]
+[ext_resource type="AudioStream" uid="uid://cy280c1i5xxfj" path="res://music/Music-Beat 2 -4.ogg" id="7_4c57u"]
+[ext_resource type="AudioStream" uid="uid://danpcbgpjx2m1" path="res://music/Music-Beat 3-2.ogg" id="8_1u8w0"]
 [ext_resource type="PackedScene" uid="uid://blo07l8d7k8h5" path="res://breathing_idle.tscn" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://dvijg08lxud2n" path="res://Button3D.tscn" id="8_kek77"]
+[ext_resource type="AudioStream" uid="uid://cnh8dh2x1atws" path="res://music/Music-Beat 4-1.ogg" id="9_0odxb"]
 [ext_resource type="AudioStream" uid="uid://c620rsrk0ic1b" path="res://music/Music-Beat 1 -3.ogg" id="10_4c57u"]
+[ext_resource type="AudioStream" uid="uid://bd0mmh36d4g3d" path="res://music/Music-Bass 1-9.ogg" id="10_lswn8"]
+[ext_resource type="AudioStream" uid="uid://hxwb7esxmpas" path="res://music/Music-Bass 2-10.ogg" id="11_a6jrf"]
+[ext_resource type="AudioStream" uid="uid://cyta0a3d4woy0" path="res://music/Music-Bass 3-11.ogg" id="12_xuqvo"]
+[ext_resource type="AudioStream" uid="uid://cei24ilxex4it" path="res://music/Music-Bass 4-12.ogg" id="13_qsp4k"]
+[ext_resource type="AudioStream" uid="uid://cchgt1i6l5w08" path="res://music/Music-Synth 1-13.ogg" id="14_kq58d"]
+[ext_resource type="AudioStream" uid="uid://cs25qyuqlu1eb" path="res://music/Music-Synth 2-14.ogg" id="15_seu75"]
+[ext_resource type="AudioStream" uid="uid://db0ef6txpwe3m" path="res://music/Music-Synth 3-15.ogg" id="16_htxhm"]
+[ext_resource type="AudioStream" uid="uid://ec7gy7pk83s" path="res://music/Music-Synth 4-16.ogg" id="17_jq2sk"]
+[ext_resource type="AudioStream" uid="uid://c6o11g7kgc5ku" path="res://music/Music-Pad 1-5.ogg" id="18_4k2k6"]
+[ext_resource type="AudioStream" uid="uid://rtnoo7n7rddt" path="res://music/Music-Pad 2-6.ogg" id="19_0rl1p"]
+[ext_resource type="AudioStream" uid="uid://grfn4tpkeu4q" path="res://music/Music-Pad 3-7.ogg" id="20_ok6jj"]
+[ext_resource type="AudioStream" uid="uid://dgq1a2hrhe6cl" path="res://music/Music-Pad-4-8.ogg" id="21_facbu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lquwl"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -32,6 +48,12 @@ material = SubResource("StandardMaterial3D_5vw27")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1n6pn"]
 albedo_color = Color(0.26147652, 0.26147655, 0.26147652, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2i3v7"]
+albedo_color = Color(1, 0.21960784, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1n6pn"]
+material = SubResource("StandardMaterial3D_2i3v7")
 
 [sub_resource type="QuadMesh" id="QuadMesh_l88ol"]
 
@@ -61,7 +83,7 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, -0.12331098, -1.2335298)
 mesh = SubResource("PlaneMesh_l88ol")
 
 [node name="Beatmaker" type="Node3D" parent="." unique_id=1404177999]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62551755, -0.044614553, 0.24075663)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25008684, -0.044614553, -0.3827995)
 
 [node name="BoardSurface" type="MeshInstance3D" parent="Beatmaker" unique_id=480399466]
 transform = Transform3D(0.7, 0, 0, 0, 0.05, 0, 0, 0, 0.7, 0.8441062, -0.054872036, -0.8331963)
@@ -129,7 +151,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9324592, 0, -0.5880275)
 [node name="padButton4" parent="Beatmaker/PadRow" unique_id=39898242 instance=ExtResource("8_kek77")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0897616, 0, -0.58996344)
 
+[node name="LoopIndicators" type="Node3D" parent="Beatmaker" unique_id=943501216]
+
+[node name="BeatProgress" type="Node3D" parent="Beatmaker/LoopIndicators" unique_id=1490047163]
+
+[node name="BarFill" type="MeshInstance3D" parent="Beatmaker/LoopIndicators/BeatProgress" unique_id=288157967]
+transform = Transform3D(0.2, 0, 0, 0, 0.05, 0, 0, 0, 0.04, 0.40491718, -0.034152105, -1.077785)
+mesh = SubResource("BoxMesh_1n6pn")
+
+[node name="BassProgress" type="Node3D" parent="Beatmaker/LoopIndicators" unique_id=882794913]
+
+[node name="BarFill" type="MeshInstance3D" parent="Beatmaker/LoopIndicators/BassProgress" unique_id=1944801831]
+transform = Transform3D(0.2, 0, 0, 0, 0.05, 0, 0, 0, 0.04, 0.40491718, -0.034152105, -0.9048648)
+mesh = SubResource("BoxMesh_1n6pn")
+
+[node name="SynthProgress" type="Node3D" parent="Beatmaker/LoopIndicators" unique_id=1942572905]
+
+[node name="BarFill" type="MeshInstance3D" parent="Beatmaker/LoopIndicators/SynthProgress" unique_id=1145895051]
+transform = Transform3D(0.2, 0, 0, 0, 0.05, 0, 0, 0, 0.04, 0.40491718, -0.034152105, -0.7559254)
+mesh = SubResource("BoxMesh_1n6pn")
+
+[node name="PadProgress" type="Node3D" parent="Beatmaker/LoopIndicators" unique_id=834960312]
+
+[node name="BarFill" type="MeshInstance3D" parent="Beatmaker/LoopIndicators/PadProgress" unique_id=1166354811]
+transform = Transform3D(0.2, 0, 0, 0, 0.05, 0, 0, 0, 0.04, 0.40491718, -0.034152105, -0.5956519)
+mesh = SubResource("BoxMesh_1n6pn")
+
 [node name="AudioManager" type="Node3D" parent="." unique_id=2042400834]
+script = ExtResource("6_0odxb")
 
 [node name="Timer_Beat" type="Timer" parent="AudioManager" unique_id=852152935]
 wait_time = 6.555
@@ -145,6 +194,51 @@ wait_time = 6.555
 
 [node name="Beat1" type="AudioStreamPlayer3D" parent="AudioManager" unique_id=1835283976]
 stream = ExtResource("10_4c57u")
+
+[node name="Beat2" type="AudioStreamPlayer3D" parent="AudioManager" unique_id=2049335222]
+stream = ExtResource("7_4c57u")
+
+[node name="Beat3" type="AudioStreamPlayer3D" parent="AudioManager" unique_id=1562413286]
+stream = ExtResource("8_1u8w0")
+
+[node name="Beat4" type="AudioStreamPlayer3D" parent="AudioManager" unique_id=419568257]
+stream = ExtResource("9_0odxb")
+
+[node name="Bass1" type="AudioStreamPlayer3D" parent="AudioManager" unique_id=804640500]
+stream = ExtResource("10_lswn8")
+
+[node name="Bass2" type="AudioStreamPlayer3D" parent="AudioManager" unique_id=1593747765]
+stream = ExtResource("11_a6jrf")
+
+[node name="Bass3" type="AudioStreamPlayer3D" parent="AudioManager" unique_id=1194063908]
+stream = ExtResource("12_xuqvo")
+
+[node name="Bass4" type="AudioStreamPlayer3D" parent="AudioManager" unique_id=245783692]
+stream = ExtResource("13_qsp4k")
+
+[node name="Synth1" type="AudioStreamPlayer3D" parent="AudioManager" unique_id=2040819405]
+stream = ExtResource("14_kq58d")
+
+[node name="Synth2" type="AudioStreamPlayer3D" parent="AudioManager" unique_id=1907628606]
+stream = ExtResource("15_seu75")
+
+[node name="Synth3" type="AudioStreamPlayer3D" parent="AudioManager" unique_id=548506644]
+stream = ExtResource("16_htxhm")
+
+[node name="Synth4" type="AudioStreamPlayer3D" parent="AudioManager" unique_id=1641079921]
+stream = ExtResource("17_jq2sk")
+
+[node name="Pad1" type="AudioStreamPlayer3D" parent="AudioManager" unique_id=1820776225]
+stream = ExtResource("18_4k2k6")
+
+[node name="Pad2" type="AudioStreamPlayer3D" parent="AudioManager" unique_id=483022681]
+stream = ExtResource("19_0rl1p")
+
+[node name="Pad3" type="AudioStreamPlayer3D" parent="AudioManager" unique_id=1992280736]
+stream = ExtResource("20_ok6jj")
+
+[node name="Pad4" type="AudioStreamPlayer3D" parent="AudioManager" unique_id=1640719053]
+stream = ExtResource("21_facbu")
 
 [node name="Alien" parent="." unique_id=1503073095 instance=ExtResource("8_5vw27")]
 transform = Transform3D(80, 0, 0, 0, 79.99972, -0.21169044, 0, 0.21169044, 79.99972, 0, -0.11901641, -1.8855094)

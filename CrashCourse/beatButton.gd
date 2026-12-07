@@ -9,6 +9,7 @@ var is_active := false
 
 func _ready():
 	input_event.connect(_on_input_event)
+	original_scale = scale
 	update_visual()
 
 func _on_input_event(
@@ -40,3 +41,5 @@ func update_visual():
 		material.albedo_color = Color.DARK_GRAY
 
 	button_mesh.material_override = material
+
+var original_scale: Vector3

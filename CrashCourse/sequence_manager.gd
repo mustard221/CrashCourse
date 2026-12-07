@@ -28,6 +28,8 @@ extends Node3D
 	$"../PadRow/padButton4"
 ]
 
+@onready var audio_manager = $"../../AudioManager"
+
 var button_rows = []
 var last_buttons = []
 
@@ -46,16 +48,22 @@ func _ready():
 			button.activated.connect(
 				_on_button_activated.bind(row_index)
 			)
-
+	
 func _on_button_activated(button, row):
+	var button_index = button_rows[row].find(button)
+
 	if last_buttons[row] == button:
 		reset_row(row)
 		last_buttons[row] = null
+		audio_manager.stop_row(row)
+
 	else:
 		reset_row(row)
 
 		button.set_active(true)
 		last_buttons[row] = button
+
+		audio_manager.play_row(row, button_index)
 
 func reset_row(row):
 	for button in button_rows[row]:
