@@ -18,6 +18,8 @@ tracker = &"left_hand"
 
 [node name="FunctionPointer" parent="LeftHandControl" unique_id=208863313 instance=ExtResource("3_hqtel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.05, -0.1)
+collision_mask = 5242881
+collide_with_areas = true
 
 [node name="RightHandControl" type="XRController3D" parent="." unique_id=516830607]
 tracker = &"right_hand"
@@ -28,3 +30,5 @@ tracker = &"right_hand"
 
 [node name="FunctionPointer" parent="RightHandControl" unique_id=582745553 instance=ExtResource("3_hqtel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.05, -0.1)
+collision_mask = 5242881
+collide_with_areas = true

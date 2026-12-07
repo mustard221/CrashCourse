@@ -8,6 +8,7 @@
 albedo_color = Color(0.29411766, 1, 1, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1n6pn"]
+size = Vector3(4.30336, 1.6348877, 4.238037)
 
 [node name="Area3D" type="Area3D" unique_id=617572233]
 script = ExtResource("1_gvryj")
@@ -18,5 +19,7 @@ mesh = SubResource("BoxMesh_l88ol")
 surface_material_override/0 = SubResource("StandardMaterial3D_xqvqk")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1275804930]
-transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0, 0, 0)
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, -0.0009839615, 0.009523315, 0.0015710443)
 shape = SubResource("BoxShape3D_1n6pn")
+
+[connection signal="pointer_event" from="." to="." method="_on_pointer_event"]

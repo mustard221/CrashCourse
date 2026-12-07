@@ -1,4 +1,4 @@
-extends Area3D
+extends XRToolsInteractableArea
 class_name BeatButton3D
 
 signal activated(button)
@@ -8,6 +8,7 @@ var is_active := false
 @onready var button_mesh: MeshInstance3D = $ButtonMesh
 
 func _ready():
+	pointer_event.connect(_on_pointer_event)
 	input_event.connect(_on_input_event)
 	original_scale = scale
 	update_visual()
@@ -43,3 +44,7 @@ func update_visual():
 	button_mesh.material_override = material
 
 var original_scale: Vector3
+
+func _on_pointer_event(event):
+	if event.event_type == XRToolsPointerEvent.Type.PRESSED:
+		activate()

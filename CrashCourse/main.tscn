@@ -83,7 +83,7 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, -0.12331098, -1.2335298)
 mesh = SubResource("PlaneMesh_l88ol")
 
 [node name="Beatmaker" type="Node3D" parent="." unique_id=1404177999]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25008684, -0.044614553, -0.3827995)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73845994, 0.079797566, 0.26726615)
 
 [node name="BoardSurface" type="MeshInstance3D" parent="Beatmaker" unique_id=480399466]
 transform = Transform3D(0.7, 0, 0, 0, 0.05, 0, 0, 0, 0.7, 0.8441062, -0.054872036, -0.8331963)
@@ -126,16 +126,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.085, -0.012, -0.895)
 [node name="SynthRow" type="Node3D" parent="Beatmaker" unique_id=1816735539]
 
 [node name="synthButton" parent="Beatmaker/SynthRow" unique_id=1552734134 instance=ExtResource("8_kek77")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.60191995, 0, -0.7432003)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.60191995, -0.010735363, -0.7432003)
 
 [node name="synthButton2" parent="Beatmaker/SynthRow" unique_id=1117856590 instance=ExtResource("8_kek77")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77222425, 0, -0.7424494)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77222425, -0.009179831, -0.7424494)
 
 [node name="synthButton3" parent="Beatmaker/SynthRow" unique_id=962758559 instance=ExtResource("8_kek77")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9310929, 0, -0.74375033)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9310929, -0.009179831, -0.74375033)
 
 [node name="synthButton4" parent="Beatmaker/SynthRow" unique_id=1219308108 instance=ExtResource("8_kek77")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0848922, 0, -0.74390316)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0848922, -0.009179831, -0.74390316)
 
 [node name="PadRow" type="Node3D" parent="Beatmaker" unique_id=751998722]
 
@@ -143,13 +143,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0848922, 0, -0.74390316)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6040145, -0.009999998, -0.5873084)
 
 [node name="padButton2" parent="Beatmaker/PadRow" unique_id=505170478 instance=ExtResource("8_kek77")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7702163, 0, -0.59097195)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7702163, -0.009179831, -0.59097195)
 
 [node name="padButton3" parent="Beatmaker/PadRow" unique_id=1123940835 instance=ExtResource("8_kek77")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9324592, 0, -0.5880275)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9324592, -0.011516929, -0.5880275)
 
 [node name="padButton4" parent="Beatmaker/PadRow" unique_id=39898242 instance=ExtResource("8_kek77")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0897616, 0, -0.58996344)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0897616, -0.011516929, -0.58996344)
 
 [node name="LoopIndicators" type="Node3D" parent="Beatmaker" unique_id=943501216]
 
