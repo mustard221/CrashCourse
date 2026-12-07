@@ -11,8 +11,8 @@ Learning Outcomes: Music-creation essentials, how to create beats, how to layer 
 
 Technology/Interaction Libraries/External Assets:
 -	Godó Hands: https://github.com/skooter500/hands
--	Pop: https://github.com/skooter500/pop
 -	Godot XR tools: https://github.com/GodotVR/godot-xr-tools
+-	SproutyDialogs: https://sproutylabs.github.io/SproutyDialogsDocs/
 
 Inspiration:
 - Chrome Lab: https://musiclab.chromeexperiments.com/
