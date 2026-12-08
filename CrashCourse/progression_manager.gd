@@ -3,12 +3,12 @@ extends Node
 @onready var dialog_player = $"../DialogPlayer"
 @onready var beatmaker: Node3D = $"../Beatmaker"
 @onready var smoke_effect: GPUParticles3D = $"../SmokeEffect"
-
 @onready var beat_highlight: Node3D = $"../Beatmaker/BeatRowHighlight"
 @onready var bass_highlight: Node3D = $"../Beatmaker/BassRowHighlight"
 @onready var synth_highlight: Node3D = $"../Beatmaker/SynthRowHighlight"
 @onready var main_highlight: Node3D = $"../Beatmaker/MainHighlight"
 @onready var dialogue_ui = $"../DialogViewport/DialogueUI"
+
 var rhythm_lesson_played := false
 var bass_lesson_played := false
 var synth_lesson_played := false
@@ -46,31 +46,18 @@ func on_active_layer_count_changed(active_count: int):
 	elif active_count >= 1 and not rhythm_lesson_played:
 		rhythm_lesson_played = true
 		play_lesson("RHYTHM_LESSON")
-		
-
 
 func play_lesson(start_id: String):
 	print("STARTING LESSON: ", start_id)
 
 	var dialogue_data = load("res://Alien.tres")
-
-	# Create a new dialogue player
 	var new_player = DialogPlayer.new()
-
-	# Copy the original DialogPlayer's Inspector settings
 	new_player.vr_dialogue_panel = dialog_player.vr_dialogue_panel
 	new_player._dialog_box_display_override = dialog_player._dialog_box_display_override
-
-	# Add it to the scene
 	add_child(new_player)
-
-	# Connect lesson events
 	new_player.signal_event.connect(_on_dialogue_signal)
-
-	# Set up and start the lesson
 	new_player.set_dialog(dialogue_data, start_id)
 	new_player.start()
-
 
 func unlock_bass():
 	set_row_enabled("BassRow", true)

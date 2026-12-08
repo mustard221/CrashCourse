@@ -1172,7 +1172,6 @@ func _on_dialog_display_starts() -> void:
 	if is_instance_valid(vr_dialogue_panel):
 		vr_dialogue_panel.show()
 
-
 ## Handle when the dialog typing starts for a character.
 func _on_dialog_typing_starts() -> void:
 	if _current_portrait and _current_portrait.get_parent():

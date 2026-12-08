@@ -6,6 +6,18 @@
 script = ExtResource("1_8turd")
 graph_data = {
 "BASS_LESSON": {
+"dialogue_node_12": {
+"char_expand": true,
+"character": "You",
+"dialog_key": "BASS_LESSON_DIALOG_12",
+"node_index": 12,
+"node_type": "dialogue_node",
+"offset": Vector2(4700, 1680),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["signal_node_10"]
+},
 "dialogue_node_8": {
 "char_expand": true,
 "character": "AlienDude",
@@ -14,15 +26,15 @@ graph_data = {
 "node_type": "dialogue_node",
 "offset": Vector2(4396, 1456),
 "portrait": "",
-"size": Vector2(250, 439),
+"size": Vector2(250, 453),
 "to_dialog": "",
-"to_node": ["signal_node_10"]
+"to_node": ["dialogue_node_12"]
 },
 "signal_node_10": {
 "extra_args": [],
 "node_index": 10,
 "node_type": "signal_node",
-"offset": Vector2(4694, 1859),
+"offset": Vector2(5020, 2020),
 "signal_id": "UNLOCK_SYNTH",
 "size": Vector2(193, 213),
 "to_dialog": "",
@@ -152,13 +164,25 @@ graph_data = {
 "MAIN_LESSON": {
 "dialogue_node_10": {
 "char_expand": true,
-"character": "AlienDude",
+"character": "You",
 "dialog_key": "MAIN_LESSON_DIALOG_10",
 "node_index": 10,
 "node_type": "dialogue_node",
-"offset": Vector2(5900, 1740),
+"offset": Vector2(8097, 2131),
 "portrait": "",
-"size": Vector2(250, 439),
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["dialogue_node_19"]
+},
+"dialogue_node_19": {
+"char_expand": true,
+"character": "",
+"dialog_key": "MAIN_LESSON_DIALOG_19",
+"node_index": 19,
+"node_type": "dialogue_node",
+"offset": Vector2(8527, 2203),
+"portrait": "",
+"size": Vector2(250, 453),
 "to_dialog": "",
 "to_node": ["signal_node_12"]
 },
@@ -166,7 +190,7 @@ graph_data = {
 "extra_args": [],
 "node_index": 12,
 "node_type": "signal_node",
-"offset": Vector2(6308, 2142),
+"offset": Vector2(8889, 2413),
 "signal_id": "MAIN_END",
 "size": Vector2(193, 213),
 "to_dialog": "",
@@ -176,7 +200,7 @@ graph_data = {
 "extra_args": [],
 "node_index": 9,
 "node_type": "signal_node",
-"offset": Vector2(5620, 1860),
+"offset": Vector2(7817, 2251),
 "signal_id": "ALIEN_TALKING",
 "size": Vector2(182, 213),
 "to_dialog": "",
@@ -185,7 +209,7 @@ graph_data = {
 "start_node_5": {
 "node_index": 5,
 "node_type": "start_node",
-"offset": Vector2(5300, 1980),
+"offset": Vector2(7497, 2371),
 "size": Vector2(227, 87),
 "start_id": "MAIN_LESSON",
 "to_dialog": "",
@@ -193,6 +217,18 @@ graph_data = {
 }
 },
 "RHYTHM_LESSON": {
+"dialogue_node_11": {
+"char_expand": true,
+"character": "AlienDude",
+"dialog_key": "RHYTHM_LESSON_DIALOG_11",
+"node_index": 11,
+"node_type": "dialogue_node",
+"offset": Vector2(3780, 1540),
+"portrait": "",
+"size": Vector2(250, 439),
+"to_dialog": "",
+"to_node": ["signal_node_5"]
+},
 "dialogue_node_6": {
 "char_expand": true,
 "character": "AlienDude",
@@ -201,7 +237,7 @@ graph_data = {
 "node_type": "dialogue_node",
 "offset": Vector2(3180, 1200),
 "portrait": "",
-"size": Vector2(250, 439),
+"size": Vector2(250, 453),
 "to_dialog": "",
 "to_node": ["dialogue_node_7"]
 },
@@ -211,11 +247,11 @@ graph_data = {
 "dialog_key": "RHYTHM_LESSON_DIALOG_7",
 "node_index": 7,
 "node_type": "dialogue_node",
-"offset": Vector2(3520, 1300),
+"offset": Vector2(3500, 1320),
 "portrait": "",
-"size": Vector2(250, 439),
+"size": Vector2(250, 453),
 "to_dialog": "",
-"to_node": ["signal_node_5"]
+"to_node": ["dialogue_node_11"]
 },
 "signal_node_4": {
 "extra_args": [],
@@ -231,7 +267,7 @@ graph_data = {
 "extra_args": [],
 "node_index": 5,
 "node_type": "signal_node",
-"offset": Vector2(3840, 1700),
+"offset": Vector2(4080, 1900),
 "signal_id": "UNLOCK_BASS",
 "size": Vector2(182, 213),
 "to_dialog": "",
@@ -241,7 +277,7 @@ graph_data = {
 "extra_args": [],
 "node_index": 8,
 "node_type": "signal_node",
-"offset": Vector2(4080, 1760),
+"offset": Vector2(4320, 1960),
 "signal_id": "ALIEN_IDLE",
 "size": Vector2(182, 213),
 "to_dialog": "RHYTHM_LESSON",
@@ -258,23 +294,95 @@ graph_data = {
 }
 },
 "SYNTH_LESSON": {
+"dialogue_node_13": {
+"char_expand": true,
+"character": "You",
+"dialog_key": "SYNTH_LESSON_DIALOG_13",
+"node_index": 13,
+"node_type": "dialogue_node",
+"offset": Vector2(5500, 1300),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["dialogue_node_14"]
+},
+"dialogue_node_14": {
+"char_expand": true,
+"character": "You",
+"dialog_key": "SYNTH_LESSON_DIALOG_14",
+"node_index": 14,
+"node_type": "dialogue_node",
+"offset": Vector2(5880, 1280),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["dialogue_node_15"]
+},
+"dialogue_node_15": {
+"char_expand": true,
+"character": "You",
+"dialog_key": "SYNTH_LESSON_DIALOG_15",
+"node_index": 15,
+"node_type": "dialogue_node",
+"offset": Vector2(6280, 1320),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["dialogue_node_16"]
+},
+"dialogue_node_16": {
+"char_expand": true,
+"character": "AlienDude",
+"dialog_key": "SYNTH_LESSON_DIALOG_16",
+"node_index": 16,
+"node_type": "dialogue_node",
+"offset": Vector2(6602, 1413),
+"portrait": "",
+"size": Vector2(250, 439),
+"to_dialog": "",
+"to_node": ["dialogue_node_17"]
+},
+"dialogue_node_17": {
+"char_expand": true,
+"character": "You",
+"dialog_key": "SYNTH_LESSON_DIALOG_17",
+"node_index": 17,
+"node_type": "dialogue_node",
+"offset": Vector2(6944, 1486),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["dialogue_node_18"]
+},
+"dialogue_node_18": {
+"char_expand": true,
+"character": "AlienDude",
+"dialog_key": "SYNTH_LESSON_DIALOG_18",
+"node_index": 18,
+"node_type": "dialogue_node",
+"offset": Vector2(7252, 1674),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["signal_node_11"]
+},
 "dialogue_node_9": {
 "char_expand": true,
 "character": "AlienDude",
 "dialog_key": "SYNTH_LESSON_DIALOG_9",
 "node_index": 9,
 "node_type": "dialogue_node",
-"offset": Vector2(5181, 1427),
+"offset": Vector2(5160, 1200),
 "portrait": "",
-"size": Vector2(250, 439),
+"size": Vector2(250, 453),
 "to_dialog": "",
-"to_node": ["signal_node_11"]
+"to_node": ["dialogue_node_13"]
 },
 "signal_node_11": {
 "extra_args": [],
 "node_index": 11,
 "node_type": "signal_node",
-"offset": Vector2(5480, 1600),
+"offset": Vector2(7719, 1993),
 "signal_id": "UNLOCK_MAIN",
 "size": Vector2(193, 213),
 "to_dialog": "",
@@ -284,7 +392,7 @@ graph_data = {
 "extra_args": [],
 "node_index": 6,
 "node_type": "signal_node",
-"offset": Vector2(4979, 1464),
+"offset": Vector2(4960, 1240),
 "signal_id": "ALIEN_TALKING",
 "size": Vector2(182, 213),
 "to_dialog": "",
@@ -293,7 +401,7 @@ graph_data = {
 "start_node_4": {
 "node_index": 4,
 "node_type": "start_node",
-"offset": Vector2(4676, 1502),
+"offset": Vector2(4660, 1280),
 "size": Vector2(227, 87),
 "start_id": "SYNTH_LESSON",
 "to_dialog": "",
@@ -302,8 +410,12 @@ graph_data = {
 }
 }
 dialogs = {
+"BASS_LESSON_DIALOG_12": {
+"default": "In music, you can layer different sounds and patterns over each other to create a more compelling sound. I can show you more!",
+"en": ""
+},
 "BASS_LESSON_DIALOG_8": {
-"default": "banana",
+"default": "You are making more sounds, why is that?",
 "en": ""
 },
 "EXAMPLE_DIALOG_1": {
@@ -319,7 +431,7 @@ dialogs = {
 "en": ""
 },
 "EXAMPLE_DIALOG_4": {
-"default": "I have constructed a device based on my findings here on earth, I believe that you can be of assistance to me.",
+"default": "I have found a peculiar device that emits strange sounds, I believe that you could be of assistance to me.",
 "en": ""
 },
 "EXAMPLE_DIALOG_5": {
@@ -327,19 +439,51 @@ dialogs = {
 "en": ""
 },
 "MAIN_LESSON_DIALOG_10": {
-"default": "banana",
+"default": "Once you have enough sounds that work together, you create what's called a song! These can include verses, as we mentioned before, rhythm, melodies, lyrics, instruments and much more.",
+"en": ""
+},
+"MAIN_LESSON_DIALOG_19": {
+"default": "I am really liking these \"music\" and \"song\" concepts, I will have to create some repeating sounds and investigate more myself!",
+"en": ""
+},
+"RHYTHM_LESSON_DIALOG_11": {
+"default": "Hm, very interesting...",
 "en": ""
 },
 "RHYTHM_LESSON_DIALOG_6": {
-"default": "banana joe !",
+"default": "What are these sounds? Why do they keep repeating?",
 "en": ""
 },
 "RHYTHM_LESSON_DIALOG_7": {
-"default": "YES!",
+"default": "That would be what we call rhythm! We arrange these particular sounds into a pattern to create a beat.",
+"en": ""
+},
+"SYNTH_LESSON_DIALOG_13": {
+"default": "Yes! The main technique being used here would be called \"looping\".",
+"en": ""
+},
+"SYNTH_LESSON_DIALOG_14": {
+"default": "Looping is slightly different to rhythm, although they are similar in concept.",
+"en": ""
+},
+"SYNTH_LESSON_DIALOG_15": {
+"default": "While rhythm is the repetition of sounds, pauses and moments, looping would refer to the repetition of a particular section of sound material, for example, a short phrase from a song, or even an entire verse.",
+"en": ""
+},
+"SYNTH_LESSON_DIALOG_16": {
+"default": "I see... What is a verse?",
+"en": ""
+},
+"SYNTH_LESSON_DIALOG_17": {
+"default": "Ah, sorry. A verse would be a particular section of a song that usually repeats itself, with slightly new elements each time.",
+"en": ""
+},
+"SYNTH_LESSON_DIALOG_18": {
+"default": "I think I am beginning to understand...",
 "en": ""
 },
 "SYNTH_LESSON_DIALOG_9": {
-"default": "banana",
+"default": "So you repeat the sounds and layer them to make more sounds?",
 "en": ""
 }
 }
@@ -348,6 +492,10 @@ characters = {
 "AlienDude": {
 "path": "res://AlienDude.tres",
 "uid": 4575469034675242011
+},
+"You": {
+"path": "res://You.tres",
+"uid": 3449239833824728362
 }
 },
 "EXAMPLE": {
@@ -361,9 +509,9 @@ characters = {
 }
 },
 "MAIN_LESSON": {
-"AlienDude": {
-"path": "res://AlienDude.tres",
-"uid": 4575469034675242011
+"You": {
+"path": "res://You.tres",
+"uid": 3449239833824728362
 }
 },
 "RHYTHM_LESSON": {
@@ -380,6 +528,10 @@ characters = {
 "AlienDude": {
 "path": "res://AlienDude.tres",
 "uid": 4575469034675242011
+},
+"You": {
+"path": "res://You.tres",
+"uid": 3449239833824728362
 }
 }
 }
