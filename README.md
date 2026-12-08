@@ -9,10 +9,14 @@ This concept expands on the idea that you learn efficiently by teaching the same
 
 Learning Outcomes: Music-creation essentials, how to create beats, how to layer sounds and utilize sound.
 
+Music sounds originally made using Cakewalk/Bandlab
+
 Technology/Interaction Libraries/External Assets:
 -	Godó Hands: https://github.com/skooter500/hands
 -	Godot XR tools: https://github.com/GodotVR/godot-xr-tools
 -	SproutyDialogs: https://sproutylabs.github.io/SproutyDialogsDocs/
+-	Stylized Nature MegaKit: https://store.godotengine.org/asset/quaternius/stylized-nature-megakit/
+-	AllSky Free: https://godotengine.org/asset-library/asset/579
 
 Inspiration:
 - Chrome Lab: https://musiclab.chromeexperiments.com/
