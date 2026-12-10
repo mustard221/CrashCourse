@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://c3b2m3v3fv3bh"]
+
+[ext_resource type="Texture2D" uid="uid://dg7gvuk8h3q2y" path="res://addons/Sunny_Day.png" id="1_1n0d2"]
+[ext_resource type="Script" uid="uid://dwgdmexo4s3l" path="res://start.gd" id="1_oiuna"]
+[ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="2_y5hus"]
+[ext_resource type="PackedScene" uid="uid://dseyovb4xurar" path="res://player.tscn" id="3_oiuna"]
+[ext_resource type="AudioStream" uid="uid://d2gn4kdjed5p0" path="res://music/Start_Screen.ogg" id="4_y5hus"]
+[ext_resource type="FontFile" uid="uid://bnvinnpmncxdq" path="res://addons/Peaberry-Font-v2.0/Peaberry Font Family/Peaberry Base/Peaberry-Base.otf" id="5_4a3qj"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_2i3v7"]
+panorama = ExtResource("1_1n0d2")
+
+[sub_resource type="Sky" id="Sky_1n6pn"]
+sky_material = SubResource("PanoramaSkyMaterial_2i3v7")
+
+[sub_resource type="Environment" id="Environment_l88ol"]
+background_mode = 2
+sky = SubResource("Sky_1n6pn")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l88ol"]
+size = Vector3(1.6928711, 1.1225586, 0.13183594)
+
+[node name="Start Game" type="Node3D" unique_id=1956754524]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=623400855]
+environment = SubResource("Environment_l88ol")
+
+[node name="StartXR" parent="." unique_id=1113450692 instance=ExtResource("2_y5hus")]
+
+[node name="XROrigin3D" parent="." unique_id=520470643 instance=ExtResource("3_oiuna")]
+
+[node name="Title" type="Label3D" parent="." unique_id=1318188331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6179896, -1.3246592)
+text = "Crash Course"
+font = ExtResource("5_4a3qj")
+outline_size = 0
+
+[node name="play" type="Label3D" parent="Title" unique_id=489841340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3073495, -0.0117121935)
+text = "> Start"
+font = ExtResource("5_4a3qj")
+font_size = 21
+outline_size = 0
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=272737571]
+stream = ExtResource("4_y5hus")
+autoplay = true
+
+[node name="XRToolsInteractableArea" type="Area3D" parent="." unique_id=434696048]
+script = ExtResource("1_oiuna")
+metadata/_custom_type_script = "uid://e7gdpxabj45k"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XRToolsInteractableArea" unique_id=536232927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10522461, 0.061279297, -0.43408203)
+shape = SubResource("BoxShape3D_l88ol")

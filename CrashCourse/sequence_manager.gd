@@ -63,7 +63,6 @@ func check_alien_dance():
 		alien_controller.play_idle()
 
 func _on_button_activated(button, row):
-	print("BUTTON ACTIVATED: ", button.name)
 	var button_index = button_rows[row].find(button)
 	if last_buttons[row] == button:
 		reset_row(row)
@@ -75,8 +74,6 @@ func _on_button_activated(button, row):
 		last_buttons[row] = button
 		audio_manager.play_row(row, button_index)
 	var active_count = get_active_layer_count()
-	print("ACTIVE LAYER COUNT: ", active_count)
-	print("VR PROGRESSION CHECK: ", active_count)
 	progression_manager.on_active_layer_count_changed(active_count)
 	check_alien_dance()
 

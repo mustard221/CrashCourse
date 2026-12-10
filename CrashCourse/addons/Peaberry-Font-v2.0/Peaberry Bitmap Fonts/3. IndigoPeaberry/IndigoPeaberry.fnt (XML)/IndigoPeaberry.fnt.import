@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cbpv3xd0p8wla"
+path="res://.godot/imported/IndigoPeaberry.fnt-f9ad05369dd8ff2d0c051eaa8ad0da78.fontdata"
+
+[deps]
+
+source_file="res://addons/Peaberry-Font-v2.0/Peaberry Bitmap Fonts/3. IndigoPeaberry/IndigoPeaberry.fnt (XML)/IndigoPeaberry.fnt"
+dest_files=["res://.godot/imported/IndigoPeaberry.fnt-f9ad05369dd8ff2d0c051eaa8ad0da78.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

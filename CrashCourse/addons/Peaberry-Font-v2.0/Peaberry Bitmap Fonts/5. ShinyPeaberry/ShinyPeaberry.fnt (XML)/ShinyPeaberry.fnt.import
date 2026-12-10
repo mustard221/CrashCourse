@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cibahnk5c7fgl"
+path="res://.godot/imported/ShinyPeaberry.fnt-a52427c7a6ff7f7f180c923ff9c8520c.fontdata"
+
+[deps]
+
+source_file="res://addons/Peaberry-Font-v2.0/Peaberry Bitmap Fonts/5. ShinyPeaberry/ShinyPeaberry.fnt (XML)/ShinyPeaberry.fnt"
+dest_files=["res://.godot/imported/ShinyPeaberry.fnt-a52427c7a6ff7f7f180c923ff9c8520c.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

@@ -40,7 +40,6 @@ func activate():
 	activated.emit(self)
 func set_unlocked(value: bool):
 	is_unlocked = value
-	# Control XR ray interaction
 	input_ray_pickable = value
 	update_visual()
 

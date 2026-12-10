@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://gps3jffdd1pl"
+path="res://.godot/imported/WhitePeaberryOutline.fnt-5b4328fc003c7939c49b8f257ceb99b5.fontdata"
+
+[deps]
+
+source_file="res://addons/Peaberry-Font-v2.0/Peaberry Bitmap Fonts/2. WhitePeaberry Outline/WhitePeaberryOutline.fnt (XML)/WhitePeaberryOutline.fnt"
+dest_files=["res://.godot/imported/WhitePeaberryOutline.fnt-5b4328fc003c7939c49b8f257ceb99b5.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

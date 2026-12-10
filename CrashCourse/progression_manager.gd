@@ -8,6 +8,7 @@ extends Node
 @onready var synth_highlight: Node3D = $"../Beatmaker/SynthRowHighlight"
 @onready var main_highlight: Node3D = $"../Beatmaker/MainHighlight"
 @onready var dialogue_ui = $"../DialogViewport/DialogueUI"
+@onready var poof_sound = $"../Beatmaker/PoofSound"
 
 var rhythm_lesson_played := false
 var bass_lesson_played := false
@@ -48,8 +49,6 @@ func on_active_layer_count_changed(active_count: int):
 		play_lesson("RHYTHM_LESSON")
 
 func play_lesson(start_id: String):
-	print("STARTING LESSON: ", start_id)
-
 	var dialogue_data = load("res://Alien.tres")
 	var new_player = DialogPlayer.new()
 	new_player.vr_dialogue_panel = dialog_player.vr_dialogue_panel
@@ -75,6 +74,7 @@ func unlock_main():
 	main_highlight.show()
 
 func reveal_beatmaker():
+	poof_sound.playing = true
 	smoke_effect.restart()
 	smoke_effect.emitting = true
 	beatmaker.show()

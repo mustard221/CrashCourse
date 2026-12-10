@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://w232qnfid52n" path="res://sequence_manager.gd" id="6_4c57u"]
 [ext_resource type="Resource" uid="uid://6wmc85tfbhxv" path="res://Alien.tres" id="6_272bh"]
 [ext_resource type="AudioStream" uid="uid://cy280c1i5xxfj" path="res://music/Music-Beat 2 -4.ogg" id="7_4c57u"]
+[ext_resource type="AudioStream" uid="uid://dhe1rj310d4sc" path="res://poof.wav" id="7_gngh3"]
 [ext_resource type="PackedScene" uid="uid://cg6aj1mjjkf06" path="res://volume_control.tscn" id="7_xuqvo"]
 [ext_resource type="AudioStream" uid="uid://danpcbgpjx2m1" path="res://music/Music-Beat 3-2.ogg" id="8_1u8w0"]
 [ext_resource type="PackedScene" uid="uid://blo07l8d7k8h5" path="res://alien.tscn" id="8_5vw27"]
@@ -27,6 +28,7 @@
 [ext_resource type="AudioStream" uid="uid://grfn4tpkeu4q" path="res://music/Music-Pad 3-7.ogg" id="20_ok6jj"]
 [ext_resource type="AudioStream" uid="uid://dgq1a2hrhe6cl" path="res://music/Music-Pad-4-8.ogg" id="21_facbu"]
 [ext_resource type="Script" uid="uid://b2xfq3oywlo6x" path="res://progression_manager.gd" id="27_a6jrf"]
+[ext_resource type="Texture2D" uid="uid://dg7gvuk8h3q2y" path="res://addons/Sunny_Day.png" id="28_gngh3"]
 [ext_resource type="ArrayMesh" uid="uid://ct4qnpwy02chu" path="res://addons/UFO/1352 Flying Saucer.obj" id="29_jq2sk"]
 [ext_resource type="PackedScene" uid="uid://chla7t4elwgj8" path="res://addons/Stylized_Nature_MegaKitStandard/FBX/CommonTree_2.fbx" id="30_4k2k6"]
 [ext_resource type="PackedScene" uid="uid://canroeiyu3qtg" path="res://addons/Stylized_Nature_MegaKitStandard/FBX/CommonTree_3.fbx" id="31_0rl1p"]
@@ -41,20 +43,8 @@
 [ext_resource type="PackedScene" uid="uid://dwcyvvggdtc60" path="res://addons/Stylized_Nature_MegaKitStandard/FBX/Rock_Medium_2.fbx" id="40_qnost"]
 [ext_resource type="PackedScene" uid="uid://dk60ds8b2pbgb" path="res://addons/Stylized_Nature_MegaKitStandard/FBX/Rock_Medium_3.fbx" id="41_wnkbs"]
 [ext_resource type="ArrayMesh" uid="uid://dqe1i7mjwbbav" path="res://addons/Stylized_Nature_MegaKitStandard/OBJ/Bush_Common.obj" id="42_0cp0l"]
-[ext_resource type="ArrayMesh" uid="uid://dpk0655sgloko" path="res://addons/Stylized_Nature_MegaKitStandard/OBJ/RockPath_Round_Small_2.obj" id="43_gngh3"]
 [ext_resource type="ArrayMesh" uid="uid://ba11s416bwoiu" path="res://addons/Stylized_Nature_MegaKitStandard/OBJ/RockPath_Round_Small_3.obj" id="44_0n3wm"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lquwl"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_7mycd"]
-sky_material = SubResource("ProceduralSkyMaterial_lquwl")
-
-[sub_resource type="Environment" id="Environment_272bh"]
-background_mode = 2
-sky = SubResource("Sky_7mycd")
-glow_enabled = true
+[ext_resource type="AudioStream" uid="uid://vydcixamif4h" path="res://ambience.wav" id="45_0n3wm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5vw27"]
 albedo_color = Color(0.17370209, 0.33684143, 0.2039288, 1)
@@ -114,20 +104,25 @@ billboard_mode = 1
 material = SubResource("StandardMaterial3D_a6jrf")
 size = Vector2(0.1, 0.1)
 
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_2i3v7"]
+panorama = ExtResource("28_gngh3")
+
+[sub_resource type="Sky" id="Sky_1n6pn"]
+sky_material = SubResource("PanoramaSkyMaterial_2i3v7")
+
+[sub_resource type="Environment" id="Environment_xqvqk"]
+background_mode = 2
+sky = SubResource("Sky_1n6pn")
+sky_rotation = Vector3(0, 3.1415927, 0)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4lmeg"]
 albedo_color = Color(0.25882354, 0.4, 0.13333334, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gngh3"]
-albedo_color = Color(0.7279856, 0.7279857, 0.7279856, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d2t1y"]
 albedo_color = Color(0.6550534, 0.6550533, 0.65505326, 1)
 
 [node name="main" type="Node3D" unique_id=15474282]
 script = ExtResource("1_272bh")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1810607674]
-environment = SubResource("Environment_272bh")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=74512531]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
@@ -273,6 +268,9 @@ mesh = SubResource("BoxMesh_l88ol")
 transform = Transform3D(0.6103514, 0, 0, 0, 0.120478004, 0, 0, 0, -0.60095733, 0.84499335, -0.022963285, -0.8219696)
 mesh = SubResource("BoxMesh_l88ol")
 
+[node name="PoofSound" type="AudioStreamPlayer3D" parent="Beatmaker" unique_id=432698947]
+stream = ExtResource("7_gngh3")
+
 [node name="AudioManager" type="Node3D" parent="." unique_id=2042400834]
 script = ExtResource("6_0odxb")
 
@@ -372,7 +370,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="DialoguePanel" type="MeshInstance3D" parent="DialogueViewport" unique_id=1942386997]
-transform = Transform3D(0.9, 0, 0, 0, 0.4, 0, 0, 0, 1, 0, 1.0437587, -1.678147)
+transform = Transform3D(0.9, 0, 0, 0, 0.4, 0, 0, 0, 1, 0, 0.43143702, -1.4571881)
 mesh = SubResource("QuadMesh_l88ol")
 surface_material_override/0 = SubResource("StandardMaterial3D_xuqvo")
 
@@ -395,426 +393,450 @@ trail_lifetime = 1.5
 process_material = SubResource("ParticleProcessMaterial_a6jrf")
 draw_pass_1 = SubResource("QuadMesh_xuqvo")
 
+[node name="SmokeEffectUFO" type="GPUParticles3D" parent="." unique_id=1671825863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.388498, 0, -3.8579152)
+amount = 40
+lifetime = 3.03
+trail_lifetime = 1.5
+process_material = SubResource("ParticleProcessMaterial_a6jrf")
+draw_pass_1 = SubResource("QuadMesh_xuqvo")
+
 [node name="Environment" type="Node3D" parent="." unique_id=1486148210]
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=933498369]
+environment = SubResource("Environment_xqvqk")
+
 [node name="1352FlyingSaucer" type="MeshInstance3D" parent="Environment" unique_id=1118930791]
-transform = Transform3D(0.021592127, -0.017481105, 0.011322145, 0.01855542, 0.02355289, 0.0009785794, -0.009459197, 0.006298585, 0.02776421, -1.5927961, -0.24889296, -4.690517)
+transform = Transform3D(0.021592127, -0.017481105, 0.011322145, 0.01855542, 0.02355289, 0.0009785794, -0.009459197, 0.006298585, 0.02776421, -1.5927961, -0.20216888, -4.690517)
 mesh = ExtResource("29_jq2sk")
 
-[node name="CommonTree_2" parent="Environment" unique_id=708657074 instance=ExtResource("30_4k2k6")]
+[node name="World stuff" type="Node3D" parent="Environment" unique_id=455357561]
+
+[node name="CommonTree_2" parent="Environment/World stuff" unique_id=708657074 instance=ExtResource("30_4k2k6")]
 transform = Transform3D(0.3064299, 0, -0.39509583, 0, 0.5, 0, 0.39509583, 0, 0.3064299, 3.477423, 0, -1.0869734)
 
-[node name="CommonTree_3" parent="Environment" unique_id=697208988 instance=ExtResource("30_4k2k6")]
+[node name="CommonTree_3" parent="Environment/World stuff" unique_id=697208988 instance=ExtResource("30_4k2k6")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -4.3395777, 0, -8.068415)
 
-[node name="CommonTree_4" parent="Environment" unique_id=1229027359 instance=ExtResource("30_4k2k6")]
+[node name="CommonTree_4" parent="Environment/World stuff" unique_id=1229027359 instance=ExtResource("30_4k2k6")]
 transform = Transform3D(0.2177396, 0, 0.4500994, 0, 0.5, 0, -0.4500994, 0, 0.2177396, -4.3395777, 0, 3.1689248)
 
-[node name="CommonTree_5" parent="Environment" unique_id=980454886 instance=ExtResource("31_0rl1p")]
+[node name="CommonTree_5" parent="Environment/World stuff" unique_id=980454886 instance=ExtResource("31_0rl1p")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 3.3293114, -4.7683716e-07, -6.392865)
 
-[node name="CommonTree_6" parent="Environment" unique_id=1780735449 instance=ExtResource("31_0rl1p")]
+[node name="CommonTree_6" parent="Environment/World stuff" unique_id=1780735449 instance=ExtResource("31_0rl1p")]
 transform = Transform3D(0.19116372, 0, -0.46201345, 0, 0.5, 0, 0.46201345, 0, 0.19116372, 4.453778, 0, 0.34925842)
 
-[node name="CommonTree_7" parent="Environment" unique_id=1224561269 instance=ExtResource("31_0rl1p")]
+[node name="CommonTree_7" parent="Environment/World stuff" unique_id=1224561269 instance=ExtResource("31_0rl1p")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -5.194362, 0, 0.34925842)
 
-[node name="CommonTree_8" parent="Environment" unique_id=13480121 instance=ExtResource("31_0rl1p")]
+[node name="CommonTree_8" parent="Environment/World stuff" unique_id=13480121 instance=ExtResource("31_0rl1p")]
 transform = Transform3D(-0.11853914, 0, 0.48574528, 0, 0.5, 0, -0.48574528, 0, -0.11853914, -1.5820508, 0, 4.4721146)
 
-[node name="CommonTree_9" parent="Environment" unique_id=616290692 instance=ExtResource("32_ok6jj")]
+[node name="CommonTree_9" parent="Environment/World stuff" unique_id=616290692 instance=ExtResource("32_ok6jj")]
 transform = Transform3D(-0.12414704, 0, -0.48434234, 0, 0.5, 0, 0.48434234, 0, -0.12414704, -3.6908007, 0, -1.8231993)
 
-[node name="CommonTree_10" parent="Environment" unique_id=1109207501 instance=ExtResource("32_ok6jj")]
+[node name="CommonTree_10" parent="Environment/World stuff" unique_id=1109207501 instance=ExtResource("32_ok6jj")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.2159405, 0, -6.5620093)
 
-[node name="CommonTree_11" parent="Environment" unique_id=1804420967 instance=ExtResource("32_ok6jj")]
+[node name="CommonTree_11" parent="Environment/World stuff" unique_id=1804420967 instance=ExtResource("32_ok6jj")]
 transform = Transform3D(0.044353083, 0, 0.4980289, 0, 0.5, 0, -0.4980289, 0, 0.044353083, 4.9742393, 0, -3.967966)
 
-[node name="CommonTree_12" parent="Environment" unique_id=1175189746 instance=ExtResource("32_ok6jj")]
+[node name="CommonTree_12" parent="Environment/World stuff" unique_id=1175189746 instance=ExtResource("32_ok6jj")]
 transform = Transform3D(-0.12414704, 0, -0.48434234, 0, 0.5, 0, 0.48434234, 0, -0.12414704, 2.8578916, 0, 2.8998213)
 
-[node name="CommonTree_13" parent="Environment" unique_id=125191008 instance=ExtResource("33_facbu")]
+[node name="CommonTree_13" parent="Environment/World stuff" unique_id=125191008 instance=ExtResource("33_facbu")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.8351443, 0, -8.135264)
 
-[node name="CommonTree_14" parent="Environment" unique_id=416947665 instance=ExtResource("33_facbu")]
+[node name="CommonTree_14" parent="Environment/World stuff" unique_id=416947665 instance=ExtResource("33_facbu")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -6.9868965, 0, 1.3156309)
 
-[node name="CommonTree_15" parent="Environment" unique_id=164547963 instance=ExtResource("33_facbu")]
+[node name="CommonTree_15" parent="Environment/World stuff" unique_id=164547963 instance=ExtResource("33_facbu")]
 transform = Transform3D(-0.032656554, 0, -0.49893242, 0, 0.5, 0, 0.49893242, 0, -0.032656554, 2.6955605, -4.7683716e-07, -4.5276675)
 
-[node name="CommonTree_16" parent="Environment" unique_id=561065087 instance=ExtResource("33_facbu")]
+[node name="CommonTree_16" parent="Environment/World stuff" unique_id=561065087 instance=ExtResource("33_facbu")]
 transform = Transform3D(-0.032656554, 0, -0.49893242, 0, 0.5, 0, 0.49893242, 0, -0.032656554, -4.8634653, 0, -4.5276685)
 
-[node name="CommonTree_17" parent="Environment" unique_id=1637929667 instance=ExtResource("33_facbu")]
+[node name="CommonTree_17" parent="Environment/World stuff" unique_id=1637929667 instance=ExtResource("33_facbu")]
 transform = Transform3D(-0.032656554, 0, -0.49893242, 0, 0.5, 0, 0.49893242, 0, -0.032656554, -3.2142541, 0, 1.4493763)
 
-[node name="CommonTree_1" parent="Environment" unique_id=219289705 instance=ExtResource("34_4k2k6")]
+[node name="CommonTree_1" parent="Environment/World stuff" unique_id=219289705 instance=ExtResource("34_4k2k6")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.10421038, 0, -7)
 
-[node name="CommonTree_18" parent="Environment" unique_id=2074854295 instance=ExtResource("34_4k2k6")]
+[node name="CommonTree_18" parent="Environment/World stuff" unique_id=2074854295 instance=ExtResource("34_4k2k6")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 4.948956, 0, -7)
 
-[node name="CommonTree_19" parent="Environment" unique_id=999033054 instance=ExtResource("34_4k2k6")]
+[node name="CommonTree_19" parent="Environment/World stuff" unique_id=999033054 instance=ExtResource("34_4k2k6")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -7.888357, 0, -5.189987)
 
-[node name="CommonTree_20" parent="Environment" unique_id=1072188842 instance=ExtResource("30_4k2k6")]
+[node name="CommonTree_20" parent="Environment/World stuff" unique_id=1072188842 instance=ExtResource("30_4k2k6")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -7.2348995, 0, -9.737625)
 
-[node name="CommonTree_21" parent="Environment" unique_id=1141918450 instance=ExtResource("32_ok6jj")]
+[node name="CommonTree_21" parent="Environment/World stuff" unique_id=1141918450 instance=ExtResource("32_ok6jj")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.6793813, 0, -8.231219)
 
-[node name="CommonTree_22" parent="Environment" unique_id=717572967 instance=ExtResource("33_facbu")]
+[node name="CommonTree_22" parent="Environment/World stuff" unique_id=717572967 instance=ExtResource("33_facbu")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -3.730466, 0, -9.804474)
 
-[node name="CommonTree_23" parent="Environment" unique_id=1868448349 instance=ExtResource("30_4k2k6")]
+[node name="CommonTree_23" parent="Environment/World stuff" unique_id=1868448349 instance=ExtResource("30_4k2k6")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.5696421, 0, -9.737625)
 
-[node name="CommonTree_24" parent="Environment" unique_id=571304930 instance=ExtResource("32_ok6jj")]
+[node name="CommonTree_24" parent="Environment/World stuff" unique_id=571304930 instance=ExtResource("32_ok6jj")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 7.12516, 0, -8.231219)
 
-[node name="CommonTree_25" parent="Environment" unique_id=1025264273 instance=ExtResource("33_facbu")]
+[node name="CommonTree_25" parent="Environment/World stuff" unique_id=1025264273 instance=ExtResource("33_facbu")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 5.0740757, 0, -9.804474)
 
-[node name="CommonTree_26" parent="Environment" unique_id=1181716149 instance=ExtResource("30_4k2k6")]
+[node name="CommonTree_26" parent="Environment/World stuff" unique_id=1181716149 instance=ExtResource("30_4k2k6")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -3.072556, 0, -11.530823)
 
-[node name="CommonTree_27" parent="Environment" unique_id=1846781169 instance=ExtResource("32_ok6jj")]
+[node name="CommonTree_27" parent="Environment/World stuff" unique_id=1846781169 instance=ExtResource("32_ok6jj")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 2.4829621, 0, -10.024417)
 
-[node name="CommonTree_28" parent="Environment" unique_id=901986331 instance=ExtResource("33_facbu")]
+[node name="CommonTree_28" parent="Environment/World stuff" unique_id=901986331 instance=ExtResource("33_facbu")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.4318776, 0, -11.5976715)
 
-[node name="CommonTree_29" parent="Environment" unique_id=651933575 instance=ExtResource("30_4k2k6")]
+[node name="CommonTree_29" parent="Environment/World stuff" unique_id=651933575 instance=ExtResource("30_4k2k6")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -6.77574, 0, -13.320591)
 
-[node name="CommonTree_30" parent="Environment" unique_id=1274626707 instance=ExtResource("32_ok6jj")]
+[node name="CommonTree_30" parent="Environment/World stuff" unique_id=1274626707 instance=ExtResource("32_ok6jj")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.220222, 0, -11.814185)
 
-[node name="CommonTree_31" parent="Environment" unique_id=63165488 instance=ExtResource("33_facbu")]
+[node name="CommonTree_31" parent="Environment/World stuff" unique_id=63165488 instance=ExtResource("33_facbu")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -3.2713065, 0, -13.38744)
 
-[node name="CommonTree_32" parent="Environment" unique_id=720719630 instance=ExtResource("30_4k2k6")]
+[node name="CommonTree_32" parent="Environment/World stuff" unique_id=720719630 instance=ExtResource("30_4k2k6")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.0026226, 0, -13.320591)
 
-[node name="CommonTree_33" parent="Environment" unique_id=1562493279 instance=ExtResource("32_ok6jj")]
+[node name="CommonTree_33" parent="Environment/World stuff" unique_id=1562493279 instance=ExtResource("32_ok6jj")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 6.5581408, 0, -11.814185)
 
-[node name="CommonTree_34" parent="Environment" unique_id=1947370745 instance=ExtResource("33_facbu")]
+[node name="CommonTree_34" parent="Environment/World stuff" unique_id=1947370745 instance=ExtResource("33_facbu")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 4.507056, 0, -13.38744)
 
-[node name="Flower_4_Group2" parent="Environment" unique_id=526621414 instance=ExtResource("35_4lmeg")]
+[node name="Flower_4_Group2" parent="Environment/World stuff" unique_id=526621414 instance=ExtResource("35_4lmeg")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.9486027, 0, -5.026022)
 
-[node name="Flower_4_Group" parent="Environment" unique_id=1621677239 instance=ExtResource("35_4lmeg")]
+[node name="Flower_4_Group" parent="Environment/World stuff" unique_id=1621677239 instance=ExtResource("35_4lmeg")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -4.4447446, 0, -6.3126864)
 
-[node name="CommonTree_35" parent="Environment" unique_id=1066824241 instance=ExtResource("32_ok6jj")]
+[node name="CommonTree_35" parent="Environment/World stuff" unique_id=1066824241 instance=ExtResource("32_ok6jj")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.2159405, 0, 4.9561934)
 
-[node name="CommonTree_36" parent="Environment" unique_id=1481428842 instance=ExtResource("33_facbu")]
+[node name="CommonTree_36" parent="Environment/World stuff" unique_id=1481428842 instance=ExtResource("33_facbu")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.8351443, 0, 6.3325806)
 
-[node name="Pebble_Round_1" parent="Environment" unique_id=1400846533 instance=ExtResource("36_0cp0l")]
+[node name="Pebble_Round_1" parent="Environment/World stuff" unique_id=1400846533 instance=ExtResource("36_0cp0l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3046253, -0.11615777, -3.2018595)
 
-[node name="Pebble_Round_2" parent="Environment" unique_id=901865893 instance=ExtResource("37_d2t1y")]
+[node name="Pebble_Round_2" parent="Environment/World stuff" unique_id=901865893 instance=ExtResource("37_d2t1y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6411018, -0.071418285, -3.543827)
 
-[node name="Pebble_Round_3" parent="Environment" unique_id=1438761238 instance=ExtResource("38_gngh3")]
+[node name="Pebble_Round_3" parent="Environment/World stuff" unique_id=1438761238 instance=ExtResource("38_gngh3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9704673, -0.119133234, -3.015617)
 
-[node name="Plant_7_Big" parent="Environment" unique_id=19564741 instance=ExtResource("39_0n3wm")]
+[node name="Plant_7_Big" parent="Environment/World stuff" unique_id=19564741 instance=ExtResource("39_0n3wm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5403194, -0.10987401, -2.7583632)
 
-[node name="Rock_Medium_2" parent="Environment" unique_id=29287889 instance=ExtResource("40_qnost")]
+[node name="Rock_Medium_2" parent="Environment/World stuff" unique_id=29287889 instance=ExtResource("40_qnost")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6959844, -0.36571884, -10.282311)
 
-[node name="Rock_Medium_3" parent="Environment" unique_id=1377635516 instance=ExtResource("41_wnkbs")]
+[node name="Rock_Medium_3" parent="Environment/World stuff" unique_id=1377635516 instance=ExtResource("41_wnkbs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.904991, -0.5666685, -10.98595)
 
-[node name="Rock_Medium_4" parent="Environment" unique_id=930549229 instance=ExtResource("40_qnost")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6898768, -1.0133781, 2.8823247)
+[node name="Rock_Medium_4" parent="Environment/World stuff" unique_id=930549229 instance=ExtResource("40_qnost")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.953619, -1.0133781, 2.8823247)
 
-[node name="CommonTree_37" parent="Environment" unique_id=1876764391 instance=ExtResource("30_4k2k6")]
+[node name="CommonTree_37" parent="Environment/World stuff" unique_id=1876764391 instance=ExtResource("30_4k2k6")]
 transform = Transform3D(0.41013226, 0, 0.28599218, 0, 0.5, 0, -0.28599218, 0, 0.41013226, -7.885036, 0, 4.578043)
 
-[node name="CommonTree_38" parent="Environment" unique_id=1388842126 instance=ExtResource("33_facbu")]
+[node name="CommonTree_38" parent="Environment/World stuff" unique_id=1388842126 instance=ExtResource("33_facbu")]
 transform = Transform3D(0.2585945, 0, -0.4279356, 0, 0.5, 0, 0.4279356, 0, 0.2585945, -6.2895107, 0, 7.782047)
 
-[node name="CommonTree_39" parent="Environment" unique_id=2136245587 instance=ExtResource("33_facbu")]
+[node name="CommonTree_39" parent="Environment/World stuff" unique_id=2136245587 instance=ExtResource("33_facbu")]
 transform = Transform3D(0.41013226, 0, 0.28599218, 0, 0.5, 0, -0.28599218, 0, 0.41013226, -8.378402, 0, 2.8056126)
 
-[node name="CommonTree_40" parent="Environment" unique_id=896939308 instance=ExtResource("30_4k2k6")]
+[node name="CommonTree_40" parent="Environment/World stuff" unique_id=896939308 instance=ExtResource("30_4k2k6")]
 transform = Transform3D(0.41013226, 0, 0.28599218, 0, 0.5, 0, -0.28599218, 0, 0.41013226, -8.826186, 0, 1.0132358)
 
-[node name="CommonTree_41" parent="Environment" unique_id=40696459 instance=ExtResource("33_facbu")]
+[node name="CommonTree_41" parent="Environment/World stuff" unique_id=40696459 instance=ExtResource("33_facbu")]
 transform = Transform3D(0.41013226, 0, 0.28599218, 0, 0.5, 0, -0.28599218, 0, 0.41013226, -10.05117, 0, -0.39599895)
 
-[node name="CommonTree_42" parent="Environment" unique_id=949048026 instance=ExtResource("30_4k2k6")]
+[node name="CommonTree_42" parent="Environment/World stuff" unique_id=949048026 instance=ExtResource("30_4k2k6")]
 transform = Transform3D(0.47927833, 0, -0.14245093, 0, 0.5, 0, 0.14245093, 0, 0.47927833, 5.355836, 0, 4.3561873)
 
-[node name="CommonTree_43" parent="Environment" unique_id=547308857 instance=ExtResource("33_facbu")]
+[node name="CommonTree_43" parent="Environment/World stuff" unique_id=547308857 instance=ExtResource("33_facbu")]
 transform = Transform3D(-0.17344995, 0, -0.46895108, 0, 0.5, 0, 0.46895108, 0, -0.17344995, 3.8448954, 0, 7.600937)
 
-[node name="CommonTree_44" parent="Environment" unique_id=642753463 instance=ExtResource("33_facbu")]
+[node name="CommonTree_44" parent="Environment/World stuff" unique_id=642753463 instance=ExtResource("33_facbu")]
 transform = Transform3D(0.47927833, 0, -0.14245093, 0, 0.5, 0, 0.14245093, 0, 0.47927833, 6.434311, 0, 2.8656132)
 
-[node name="CommonTree_45" parent="Environment" unique_id=1227253115 instance=ExtResource("30_4k2k6")]
+[node name="CommonTree_45" parent="Environment/World stuff" unique_id=1227253115 instance=ExtResource("30_4k2k6")]
 transform = Transform3D(0.47927833, 0, -0.14245093, 0, 0.5, 0, 0.14245093, 0, 0.47927833, 7.5567946, 0, 1.3982497)
 
-[node name="CommonTree_46" parent="Environment" unique_id=333356920 instance=ExtResource("33_facbu")]
+[node name="CommonTree_46" parent="Environment/World stuff" unique_id=333356920 instance=ExtResource("33_facbu")]
 transform = Transform3D(0.47927833, 0, -0.14245093, 0, 0.5, 0, 0.14245093, 0, 0.47927833, 7.895234, 0, -0.43804717)
 
-[node name="CommonTree_47" parent="Environment" unique_id=1724443942 instance=ExtResource("31_0rl1p")]
+[node name="CommonTree_47" parent="Environment/World stuff" unique_id=1724443942 instance=ExtResource("31_0rl1p")]
 transform = Transform3D(0.136351, 0, -0.48104927, 0, 0.5, 0, 0.48104927, 0, 0.136351, 8.699531, -4.7683716e-07, -3.183158)
 
-[node name="CommonTree_48" parent="Environment" unique_id=2067537558 instance=ExtResource("32_ok6jj")]
+[node name="CommonTree_48" parent="Environment/World stuff" unique_id=2067537558 instance=ExtResource("32_ok6jj")]
 transform = Transform3D(0.49124813, 0, 0.09314147, 0, 0.5, 0, -0.09314147, 0, 0.49124813, 6.8151135, 0, -0.93930006)
 
-[node name="CommonTree_49" parent="Environment" unique_id=1139531351 instance=ExtResource("33_facbu")]
+[node name="CommonTree_49" parent="Environment/World stuff" unique_id=1139531351 instance=ExtResource("33_facbu")]
 transform = Transform3D(-0.48892766, 0, -0.10464106, 0, 0.5, 0, 0.10464106, 0, -0.48892766, 6.732201, -4.7683716e-07, -3.2842455)
 
-[node name="CommonTree_50" parent="Environment" unique_id=639909640 instance=ExtResource("31_0rl1p")]
+[node name="CommonTree_50" parent="Environment/World stuff" unique_id=639909640 instance=ExtResource("31_0rl1p")]
 transform = Transform3D(0.136351, 0, -0.48104927, 0, 0.5, 0, 0.48104927, 0, 0.136351, 8.699531, -4.7683716e-07, -6.970787)
 
-[node name="CommonTree_51" parent="Environment" unique_id=2104468997 instance=ExtResource("32_ok6jj")]
+[node name="CommonTree_51" parent="Environment/World stuff" unique_id=2104468997 instance=ExtResource("32_ok6jj")]
 transform = Transform3D(0.49124813, 0, 0.09314147, 0, 0.5, 0, -0.09314147, 0, 0.49124813, 6.8151135, 0, -4.7269287)
 
-[node name="CommonTree_52" parent="Environment" unique_id=1775022582 instance=ExtResource("33_facbu")]
+[node name="CommonTree_52" parent="Environment/World stuff" unique_id=1775022582 instance=ExtResource("33_facbu")]
 transform = Transform3D(-0.48892766, 0, -0.10464106, 0, 0.5, 0, 0.10464106, 0, -0.48892766, 6.732201, -4.7683716e-07, -7.0718746)
 
-[node name="CommonTree_53" parent="Environment" unique_id=939625028 instance=ExtResource("31_0rl1p")]
+[node name="CommonTree_53" parent="Environment/World stuff" unique_id=939625028 instance=ExtResource("31_0rl1p")]
 transform = Transform3D(0.136351, 0, -0.48104927, 0, 0.5, 0, 0.48104927, 0, 0.136351, 8.699531, -4.7683716e-07, 6.364378)
 
-[node name="CommonTree_54" parent="Environment" unique_id=1061543901 instance=ExtResource("32_ok6jj")]
+[node name="CommonTree_54" parent="Environment/World stuff" unique_id=1061543901 instance=ExtResource("32_ok6jj")]
 transform = Transform3D(0.49124813, 0, 0.09314147, 0, 0.5, 0, -0.09314147, 0, 0.49124813, 6.8151135, 0, 8.608236)
 
-[node name="CommonTree_55" parent="Environment" unique_id=1982911320 instance=ExtResource("33_facbu")]
+[node name="CommonTree_55" parent="Environment/World stuff" unique_id=1982911320 instance=ExtResource("33_facbu")]
 transform = Transform3D(-0.48892766, 0, -0.10464106, 0, 0.5, 0, 0.10464106, 0, -0.48892766, 6.732201, -4.7683716e-07, 6.2632904)
 
-[node name="CommonTree_56" parent="Environment" unique_id=1895947210 instance=ExtResource("31_0rl1p")]
+[node name="CommonTree_56" parent="Environment/World stuff" unique_id=1895947210 instance=ExtResource("31_0rl1p")]
 transform = Transform3D(0.136351, 0, -0.48104927, 0, 0.5, 0, 0.48104927, 0, 0.136351, 2.3437119, -4.7683716e-07, 6.364378)
 
-[node name="CommonTree_57" parent="Environment" unique_id=102533289 instance=ExtResource("32_ok6jj")]
+[node name="CommonTree_57" parent="Environment/World stuff" unique_id=102533289 instance=ExtResource("32_ok6jj")]
 transform = Transform3D(0.49124813, 0, 0.09314147, 0, 0.5, 0, -0.09314147, 0, 0.49124813, 0.4592948, 0, 8.608236)
 
-[node name="CommonTree_58" parent="Environment" unique_id=2053296050 instance=ExtResource("33_facbu")]
+[node name="CommonTree_58" parent="Environment/World stuff" unique_id=2053296050 instance=ExtResource("33_facbu")]
 transform = Transform3D(-0.48892766, 0, -0.10464106, 0, 0.5, 0, 0.10464106, 0, -0.48892766, 0.37638235, -4.7683716e-07, 6.2632904)
 
-[node name="CommonTree_59" parent="Environment" unique_id=150726044 instance=ExtResource("31_0rl1p")]
+[node name="CommonTree_59" parent="Environment/World stuff" unique_id=150726044 instance=ExtResource("31_0rl1p")]
 transform = Transform3D(0.136351, 0, -0.48104927, 0, 0.5, 0, 0.48104927, 0, 0.136351, -3.0135689, -4.7683716e-07, 6.364378)
 
-[node name="CommonTree_60" parent="Environment" unique_id=1069828852 instance=ExtResource("32_ok6jj")]
+[node name="CommonTree_60" parent="Environment/World stuff" unique_id=1069828852 instance=ExtResource("32_ok6jj")]
 transform = Transform3D(0.49124813, 0, 0.09314147, 0, 0.5, 0, -0.09314147, 0, 0.49124813, -4.897986, 0, 8.608236)
 
-[node name="CommonTree_61" parent="Environment" unique_id=2109589360 instance=ExtResource("33_facbu")]
+[node name="CommonTree_61" parent="Environment/World stuff" unique_id=2109589360 instance=ExtResource("33_facbu")]
 transform = Transform3D(-0.48892766, 0, -0.10464106, 0, 0.5, 0, 0.10464106, 0, -0.48892766, -4.9808984, -4.7683716e-07, 6.2632904)
 
-[node name="CommonTree_62" parent="Environment" unique_id=30906809 instance=ExtResource("31_0rl1p")]
+[node name="CommonTree_62" parent="Environment/World stuff" unique_id=30906809 instance=ExtResource("31_0rl1p")]
 transform = Transform3D(0.136351, 0, -0.48104927, 0, 0.5, 0, 0.48104927, 0, 0.136351, -5.519732, -4.7683716e-07, -3.1664581)
 
-[node name="CommonTree_63" parent="Environment" unique_id=1681620220 instance=ExtResource("32_ok6jj")]
+[node name="CommonTree_63" parent="Environment/World stuff" unique_id=1681620220 instance=ExtResource("32_ok6jj")]
 transform = Transform3D(0.49124813, 0, 0.09314147, 0, 0.5, 0, -0.09314147, 0, 0.49124813, -7.404149, 0, -0.9225998)
 
-[node name="CommonTree_64" parent="Environment" unique_id=1779660101 instance=ExtResource("33_facbu")]
+[node name="CommonTree_64" parent="Environment/World stuff" unique_id=1779660101 instance=ExtResource("33_facbu")]
 transform = Transform3D(-0.48892766, 0, -0.10464106, 0, 0.5, 0, 0.10464106, 0, -0.48892766, -7.4870615, -4.7683716e-07, -3.2675457)
 
-[node name="CommonTree_65" parent="Environment" unique_id=677429938 instance=ExtResource("33_facbu")]
+[node name="CommonTree_65" parent="Environment/World stuff" unique_id=677429938 instance=ExtResource("33_facbu")]
 transform = Transform3D(-0.032656554, 0, -0.49893242, 0, 0.5, 0, 0.49893242, 0, -0.032656554, -6.7781115, 0, -8.016972)
 
-[node name="CommonTree_66" parent="Environment" unique_id=463485721 instance=ExtResource("34_4k2k6")]
+[node name="CommonTree_66" parent="Environment/World stuff" unique_id=463485721 instance=ExtResource("34_4k2k6")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -9.803003, 0, -8.679291)
 
-[node name="CommonTree_67" parent="Environment" unique_id=1753339966 instance=ExtResource("31_0rl1p")]
+[node name="CommonTree_67" parent="Environment/World stuff" unique_id=1753339966 instance=ExtResource("31_0rl1p")]
 transform = Transform3D(0.136351, 0, -0.48104927, 0, 0.5, 0, 0.48104927, 0, 0.136351, -7.4343777, -4.7683716e-07, -6.6557612)
 
-[node name="BushCommon" type="MeshInstance3D" parent="Environment" unique_id=245609517]
+[node name="BushCommon" type="MeshInstance3D" parent="Environment/World stuff" unique_id=245609517]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -0.36393976, -1)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon2" type="MeshInstance3D" parent="Environment" unique_id=1844455665]
+[node name="BushCommon2" type="MeshInstance3D" parent="Environment/World stuff" unique_id=1844455665]
 transform = Transform3D(0.9626793, 0, -0.27064466, 0, 1, 0, 0.27064466, 0, 0.9626793, 4.6385217, -0.36393976, 1.3205993)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon3" type="MeshInstance3D" parent="Environment" unique_id=519215247]
+[node name="BushCommon3" type="MeshInstance3D" parent="Environment/World stuff" unique_id=519215247]
 transform = Transform3D(0.9626793, 0, -0.27064466, 0, 1, 0, 0.27064466, 0, 0.9626793, 4.6385217, -0.36393976, 0.02819395)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon4" type="MeshInstance3D" parent="Environment" unique_id=468576750]
+[node name="BushCommon4" type="MeshInstance3D" parent="Environment/World stuff" unique_id=468576750]
 transform = Transform3D(0.9626793, 0, -0.27064466, 0, 1, 0, 0.27064466, 0, 0.9626793, 6.5352187, -0.36393976, -2.6516714)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon5" type="MeshInstance3D" parent="Environment" unique_id=348398154]
+[node name="BushCommon5" type="MeshInstance3D" parent="Environment/World stuff" unique_id=348398154]
 transform = Transform3D(0.9626793, 0, -0.27064466, 0, 1, 0, 0.27064466, 0, 0.9626793, 6.5352187, -0.36393976, -4.1179323)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon6" type="MeshInstance3D" parent="Environment" unique_id=720550029]
+[node name="BushCommon6" type="MeshInstance3D" parent="Environment/World stuff" unique_id=720550029]
 transform = Transform3D(0.9626793, 0, -0.27064466, 0, 1, 0, 0.27064466, 0, 0.9626793, 6.5352187, -0.36393976, -5.916838)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon7" type="MeshInstance3D" parent="Environment" unique_id=700794229]
+[node name="BushCommon7" type="MeshInstance3D" parent="Environment/World stuff" unique_id=700794229]
 transform = Transform3D(0.9626793, 0, -0.27064466, 0, 1, 0, 0.27064466, 0, 0.9626793, 6.5352187, -0.36393976, -7.9147058)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon8" type="MeshInstance3D" parent="Environment" unique_id=797955544]
+[node name="BushCommon8" type="MeshInstance3D" parent="Environment/World stuff" unique_id=797955544]
 transform = Transform3D(0.9626793, 0, -0.27064466, 0, 1, 0, 0.27064466, 0, 0.9626793, 4.7759004, -0.36393976, -7.9147058)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon9" type="MeshInstance3D" parent="Environment" unique_id=1833569645]
+[node name="BushCommon9" type="MeshInstance3D" parent="Environment/World stuff" unique_id=1833569645]
 transform = Transform3D(0.9626793, 0, -0.27064466, 0, 1, 0, 0.27064466, 0, 0.9626793, 4.7759004, -0.36393976, 3.2091537)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon10" type="MeshInstance3D" parent="Environment" unique_id=1567035121]
+[node name="BushCommon10" type="MeshInstance3D" parent="Environment/World stuff" unique_id=1567035121]
 transform = Transform3D(0.24767733, 0, -0.96884257, 0, 1, 0, 0.96884257, 0, 0.24767733, -1.6303605, -0.36393976, 7.5486546)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon11" type="MeshInstance3D" parent="Environment" unique_id=1542578094]
+[node name="BushCommon11" type="MeshInstance3D" parent="Environment/World stuff" unique_id=1542578094]
 transform = Transform3D(-0.02377817, 0, -0.99971724, 0, 1, 0, 0.99971724, 0, -0.02377817, -4.2158628, -0.36393976, 6.8043556)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon12" type="MeshInstance3D" parent="Environment" unique_id=490804925]
+[node name="BushCommon12" type="MeshInstance3D" parent="Environment/World stuff" unique_id=490804925]
 transform = Transform3D(-0.02377817, 0, -0.99971724, 0, 1, 0, 0.99971724, 0, -0.02377817, -2.9637258, -0.36393976, 6.4842567)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon13" type="MeshInstance3D" parent="Environment" unique_id=1524230787]
+[node name="BushCommon13" type="MeshInstance3D" parent="Environment/World stuff" unique_id=1524230787]
 transform = Transform3D(-0.02377817, 0, -0.99971724, 0, 1, 0, 0.99971724, 0, -0.02377817, 0.102410905, -0.36393976, 7.6581154)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon14" type="MeshInstance3D" parent="Environment" unique_id=1553370277]
+[node name="BushCommon14" type="MeshInstance3D" parent="Environment/World stuff" unique_id=1553370277]
 transform = Transform3D(-0.02377817, 0, -0.99971724, 0, 1, 0, 0.99971724, 0, -0.02377817, 1.5229868, -0.36393976, 7.2949553)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon15" type="MeshInstance3D" parent="Environment" unique_id=91280273]
+[node name="BushCommon15" type="MeshInstance3D" parent="Environment/World stuff" unique_id=91280273]
 transform = Transform3D(-0.02377817, 0, -0.99971724, 0, 1, 0, 0.99971724, 0, -0.02377817, 3.2658439, -0.36393976, 6.849407)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon16" type="MeshInstance3D" parent="Environment" unique_id=489667454]
+[node name="BushCommon16" type="MeshInstance3D" parent="Environment/World stuff" unique_id=489667454]
 transform = Transform3D(-0.02377817, 0, -0.99971724, 0, 1, 0, 0.99971724, 0, -0.02377817, 5.201463, -0.36393976, 6.354581)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon17" type="MeshInstance3D" parent="Environment" unique_id=242786456]
+[node name="BushCommon17" type="MeshInstance3D" parent="Environment/World stuff" unique_id=242786456]
 transform = Transform3D(-0.02377817, 0, -0.99971724, 0, 1, 0, 0.99971724, 0, -0.02377817, 4.76572, -0.36393976, 4.6500783)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon18" type="MeshInstance3D" parent="Environment" unique_id=1357641113]
+[node name="BushCommon18" type="MeshInstance3D" parent="Environment/World stuff" unique_id=1357641113]
 transform = Transform3D(-0.02377817, 0, -0.99971724, 0, 1, 0, 0.99971724, 0, -0.02377817, -6.0115495, -0.36393976, 7.4052067)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon19" type="MeshInstance3D" parent="Environment" unique_id=310724226]
+[node name="BushCommon19" type="MeshInstance3D" parent="Environment/World stuff" unique_id=310724226]
 transform = Transform3D(-0.9802551, 0, -0.19773677, 0, 1, 0, 0.19773677, 0, -0.9802551, -8.808646, -0.36393976, -0.97314763)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon20" type="MeshInstance3D" parent="Environment" unique_id=234442477]
+[node name="BushCommon20" type="MeshInstance3D" parent="Environment/World stuff" unique_id=234442477]
 transform = Transform3D(-0.9971877, 0, 0.07494363, 0, 1, 0, -0.07494363, 0, -0.9971877, -7.9329166, -0.36393976, -3.5171409)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon21" type="MeshInstance3D" parent="Environment" unique_id=1540557501]
+[node name="BushCommon21" type="MeshInstance3D" parent="Environment/World stuff" unique_id=1540557501]
 transform = Transform3D(-0.9971877, 0, 0.07494363, 0, 1, 0, -0.07494363, 0, -0.9971877, -7.6773615, -0.36393976, -2.2502542)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon22" type="MeshInstance3D" parent="Environment" unique_id=465451304]
+[node name="BushCommon22" type="MeshInstance3D" parent="Environment/World stuff" unique_id=465451304]
 transform = Transform3D(-0.9971877, 0, 0.07494363, 0, 1, 0, -0.07494363, 0, -0.9971877, -9.0067005, -0.36393976, 0.75174403)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon23" type="MeshInstance3D" parent="Environment" unique_id=946165764]
+[node name="BushCommon23" type="MeshInstance3D" parent="Environment/World stuff" unique_id=946165764]
 transform = Transform3D(-0.9971877, 0, 0.07494363, 0, 1, 0, -0.07494363, 0, -0.9971877, -8.716766, -0.36393976, 2.1890535)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon24" type="MeshInstance3D" parent="Environment" unique_id=1595560411]
+[node name="BushCommon24" type="MeshInstance3D" parent="Environment/World stuff" unique_id=1595560411]
 transform = Transform3D(-0.9971877, 0, 0.07494363, 0, 1, 0, -0.07494363, 0, -0.9971877, -8.361055, -0.36393976, 3.9524417)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon25" type="MeshInstance3D" parent="Environment" unique_id=532436713]
+[node name="BushCommon25" type="MeshInstance3D" parent="Environment/World stuff" unique_id=532436713]
 transform = Transform3D(-0.9971877, 0, 0.07494363, 0, 1, 0, -0.07494363, 0, -0.9971877, -7.9660044, -0.36393976, 5.910861)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon26" type="MeshInstance3D" parent="Environment" unique_id=1722877569]
+[node name="BushCommon26" type="MeshInstance3D" parent="Environment/World stuff" unique_id=1722877569]
 transform = Transform3D(-0.9971877, 0, 0.07494363, 0, 1, 0, -0.07494363, 0, -0.9971877, -6.2414227, -0.36393976, 5.5629787)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon27" type="MeshInstance3D" parent="Environment" unique_id=1148912594]
+[node name="BushCommon27" type="MeshInstance3D" parent="Environment/World stuff" unique_id=1148912594]
 transform = Transform3D(-0.9971877, 0, 0.07494363, 0, 1, 0, -0.07494363, 0, -0.9971877, -8.44102, -0.36393976, -5.3412414)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon28" type="MeshInstance3D" parent="Environment" unique_id=906407858]
+[node name="BushCommon28" type="MeshInstance3D" parent="Environment/World stuff" unique_id=906407858]
 transform = Transform3D(-0.1256476, 0, 0.992075, 0, 1, 0, -0.992075, 0, -0.1256476, -0.9338738, -0.36393976, -8.045748)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon29" type="MeshInstance3D" parent="Environment" unique_id=1528874652]
+[node name="BushCommon29" type="MeshInstance3D" parent="Environment/World stuff" unique_id=1528874652]
 transform = Transform3D(0.14754134, 0, 0.9890559, 0, 1, 0, -0.9890559, 0, 0.14754134, 1.5394019, -0.36393976, -6.986636)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon30" type="MeshInstance3D" parent="Environment" unique_id=1473763585]
+[node name="BushCommon30" type="MeshInstance3D" parent="Environment/World stuff" unique_id=1473763585]
 transform = Transform3D(0.14754134, 0, 0.9890559, 0, 1, 0, -0.9890559, 0, 0.14754134, 0.25723827, -0.36393976, -6.8242497)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon31" type="MeshInstance3D" parent="Environment" unique_id=545665059]
+[node name="BushCommon31" type="MeshInstance3D" parent="Environment/World stuff" unique_id=545665059]
 transform = Transform3D(0.14754134, 0, 0.9890559, 0, 1, 0, -0.9890559, 0, 0.14754134, -2.6397045, -0.36393976, -8.369196)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon32" type="MeshInstance3D" parent="Environment" unique_id=350101366]
+[node name="BushCommon32" type="MeshInstance3D" parent="Environment/World stuff" unique_id=350101366]
 transform = Transform3D(0.14754134, 0, 0.9890559, 0, 1, 0, -0.9890559, 0, 0.14754134, -4.094344, -0.36393976, -8.184963)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon33" type="MeshInstance3D" parent="Environment" unique_id=37077503]
+[node name="BushCommon33" type="MeshInstance3D" parent="Environment/World stuff" unique_id=37077503]
 transform = Transform3D(0.14754134, 0, 0.9890559, 0, 1, 0, -0.9890559, 0, 0.14754134, -5.878996, -0.36393976, -7.958934)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon34" type="MeshInstance3D" parent="Environment" unique_id=820542065]
+[node name="BushCommon34" type="MeshInstance3D" parent="Environment/World stuff" unique_id=820542065]
 transform = Transform3D(0.14754134, 0, 0.9890559, 0, 1, 0, -0.9890559, 0, 0.14754134, -7.8610296, -0.36393976, -7.707909)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon35" type="MeshInstance3D" parent="Environment" unique_id=542836003]
+[node name="BushCommon35" type="MeshInstance3D" parent="Environment/World stuff" unique_id=542836003]
 transform = Transform3D(0.14754134, 0, 0.9890559, 0, 1, 0, -0.9890559, 0, 0.14754134, -7.6399736, -0.36393976, -5.962532)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="BushCommon36" type="MeshInstance3D" parent="Environment" unique_id=1266966408]
+[node name="BushCommon36" type="MeshInstance3D" parent="Environment/World stuff" unique_id=1266966408]
 transform = Transform3D(0.14754134, 0, 0.9890559, 0, 1, 0, -0.9890559, 0, 0.14754134, 3.395728, -0.36393976, -7.3602176)
 mesh = ExtResource("42_0cp0l")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lmeg")
 
-[node name="RockPathRoundSmall2" type="MeshInstance3D" parent="Environment" unique_id=41021375]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12154734, -4)
-mesh = ExtResource("43_gngh3")
-surface_material_override/0 = SubResource("StandardMaterial3D_gngh3")
-
-[node name="RockPathRoundSmall3" type="MeshInstance3D" parent="Environment" unique_id=1586729437]
+[node name="RockPathRoundSmall3" type="MeshInstance3D" parent="Environment/World stuff" unique_id=1586729437]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11335015, 1)
 mesh = ExtResource("44_0n3wm")
 surface_material_override/0 = SubResource("StandardMaterial3D_d2t1y")
+
+[node name="RockPathRoundSmall4" type="MeshInstance3D" parent="Environment/World stuff" unique_id=466148832]
+transform = Transform3D(-0.9991859, 0, -0.040342122, 0, 1, 0, 0.040342122, 0, -0.9991859, 0, -0.11335015, 2.2751942)
+mesh = ExtResource("44_0n3wm")
+surface_material_override/0 = SubResource("StandardMaterial3D_d2t1y")
+
+[node name="RockPathRoundSmall5" type="MeshInstance3D" parent="Environment/World stuff" unique_id=1801180153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11335015, 3.8462214)
+mesh = ExtResource("44_0n3wm")
+surface_material_override/0 = SubResource("StandardMaterial3D_d2t1y")
+
+[node name="Ambience" type="AudioStreamPlayer3D" parent="." unique_id=1820820617]
+stream = ExtResource("45_0n3wm")
+volume_db = -35.0
+max_db = 2.0
+autoplay = true

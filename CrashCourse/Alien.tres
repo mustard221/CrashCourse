@@ -67,9 +67,9 @@ graph_data = {
 "dialog_key": "EXAMPLE_DIALOG_1",
 "node_index": 1,
 "node_type": "dialogue_node",
-"offset": Vector2(340, -200),
+"offset": Vector2(340, -201),
 "portrait": "",
-"size": Vector2(250, 439),
+"size": Vector2(250, 453),
 "to_dialog": "",
 "to_node": ["dialogue_node_2"]
 },
@@ -225,7 +225,7 @@ graph_data = {
 "node_type": "dialogue_node",
 "offset": Vector2(3780, 1540),
 "portrait": "",
-"size": Vector2(250, 439),
+"size": Vector2(250, 453),
 "to_dialog": "",
 "to_node": ["signal_node_5"]
 },
@@ -338,7 +338,7 @@ graph_data = {
 "node_type": "dialogue_node",
 "offset": Vector2(6602, 1413),
 "portrait": "",
-"size": Vector2(250, 439),
+"size": Vector2(250, 453),
 "to_dialog": "",
 "to_node": ["dialogue_node_17"]
 },
@@ -411,79 +411,79 @@ graph_data = {
 }
 dialogs = {
 "BASS_LESSON_DIALOG_12": {
-"default": "In music, you can layer different sounds and patterns over each other to create a more compelling sound. I can show you more!",
+"default": "[font_size=24]In music, you can layer different sounds and patterns over each other to create a more compelling sound. I can show you more!",
 "en": ""
 },
 "BASS_LESSON_DIALOG_8": {
-"default": "You are making more sounds, why is that?",
+"default": "[font_size=24]You are making more sounds, why is that?",
 "en": ""
 },
 "EXAMPLE_DIALOG_1": {
-"default": "Greetings earthling!",
+"default": "[font_size=24][wave]Greetings earthling![/wave]",
 "en": ""
 },
 "EXAMPLE_DIALOG_2": {
-"default": "I have come to earth on a very important mission.",
+"default": "[font_size=24]I have come to earth on a very important mission.",
 "en": ""
 },
 "EXAMPLE_DIALOG_3": {
-"default": "I have heard tales of the strange concept of... \"music\". I yearn to learn more of this.",
+"default": "[font_size=24]I have heard tales of the strange concept of... \"music\". I yearn to learn more of this.",
 "en": ""
 },
 "EXAMPLE_DIALOG_4": {
-"default": "I have found a peculiar device that emits strange sounds, I believe that you could be of assistance to me.",
+"default": "[font_size=24]I have found a peculiar device that emits strange sounds, I believe that you could be of assistance to me.",
 "en": ""
 },
 "EXAMPLE_DIALOG_5": {
-"default": "Hm, I'll try see what I can do!",
+"default": "[font_size=24]Hm, I'll try see what I can do!",
 "en": ""
 },
 "MAIN_LESSON_DIALOG_10": {
-"default": "Once you have enough sounds that work together, you create what's called a song! These can include verses, as we mentioned before, rhythm, melodies, lyrics, instruments and much more.",
+"default": "[font_size=24]Once you have enough sounds that work together, you create what's called a song! These can include verses, as we mentioned before, rhythm, melodies, lyrics, instruments and much more.",
 "en": ""
 },
 "MAIN_LESSON_DIALOG_19": {
-"default": "I am really liking these \"music\" and \"song\" concepts, I will have to create some repeating sounds and investigate more myself!",
+"default": "[font_size=24]I am really liking these \"music\" and \"song\" concepts, I will have to create some repeating sounds and investigate more myself!",
 "en": ""
 },
 "RHYTHM_LESSON_DIALOG_11": {
-"default": "Hm, very interesting...",
+"default": "[font_size=24]Hm, very interesting...",
 "en": ""
 },
 "RHYTHM_LESSON_DIALOG_6": {
-"default": "What are these sounds? Why do they keep repeating?",
+"default": "[font_size=24]What are these sounds? Why do they keep repeating?",
 "en": ""
 },
 "RHYTHM_LESSON_DIALOG_7": {
-"default": "That would be what we call rhythm! We arrange these particular sounds into a pattern to create a beat.",
+"default": "[font_size=24]That would be what we call rhythm! We arrange these particular sounds into a pattern to create a beat.",
 "en": ""
 },
 "SYNTH_LESSON_DIALOG_13": {
-"default": "Yes! The main technique being used here would be called \"looping\".",
+"default": "[font_size=24]Yes! The main technique being used here would be called \"looping\".",
 "en": ""
 },
 "SYNTH_LESSON_DIALOG_14": {
-"default": "Looping is slightly different to rhythm, although they are similar in concept.",
+"default": "[font_size=24]Looping is slightly different to rhythm, although they are similar in concept.",
 "en": ""
 },
 "SYNTH_LESSON_DIALOG_15": {
-"default": "While rhythm is the repetition of sounds, pauses and moments, looping would refer to the repetition of a particular section of sound material, for example, a short phrase from a song, or even an entire verse.",
+"default": "[font_size=24]While rhythm is the repetition of sounds, pauses and moments, looping would refer to the repetition of a particular section of sound material, for example, a short phrase from a song, or even an entire verse.",
 "en": ""
 },
 "SYNTH_LESSON_DIALOG_16": {
-"default": "I see... What is a verse?",
+"default": "[font_size=24]I see... What is a verse?",
 "en": ""
 },
 "SYNTH_LESSON_DIALOG_17": {
-"default": "Ah, sorry. A verse would be a particular section of a song that usually repeats itself, with slightly new elements each time.",
+"default": "[font_size=24]Ah, sorry. A verse would be a particular section of a song that usually repeats itself, with slightly new elements each time.",
 "en": ""
 },
 "SYNTH_LESSON_DIALOG_18": {
-"default": "I think I am beginning to understand...",
+"default": "[font_size=24]I think I am beginning to understand...",
 "en": ""
 },
 "SYNTH_LESSON_DIALOG_9": {
-"default": "So you repeat the sounds and layer them to make more sounds?",
+"default": "[font_size=24]So you repeat the sounds and layer them to make more sounds?",
 "en": ""
 }
 }
