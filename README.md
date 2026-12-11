@@ -14,7 +14,7 @@ Designed with a fun, stylised low-poly aesthetic, Crash Course aims to make musi
 Simply use the VR controller triggers to interact using the pointers.
 
 # How it works:
-This game uses a mixture of loop functionalities and audio alongside dialogue to create an interactive experience.
+This game uses a mixture of loop functionalities and audio alongside dialogue to create an interactive experience. You are introduced to a new area of beats and sounds with specific dialogue triggers that occur as you progress. It also incorporates the Godot XR tools package for so that the game can be played with VR!
 
 # List of classes/assets in the project:
 Music originally created using Cakewalk/Bandlab
@@ -30,9 +30,10 @@ Sound effects used from Freesound
 - Chrome Lab: https://musiclab.chromeexperiments.com/
 
 # What I am most proud of:
-In this project, I'd be most proud of creating the main concept overall, and the music-making systems used for the beat-maker/looper device.
+In this project, I'd be most proud of creating the main concept overall, and the music-making systems used for the beat-maker/looper device. I previously worked on a beatmaker project in Godot, so it was enjoyable implementing something similar for a VR version as I am very passionate about music and creating music! I am also quite proud of working on this project alone as I got to expand my own creativity and ideas with more freedom although with extra challenge with less help.
+
 # What I learned:
-I previously had no experience with game development using VR controllers, so I learned a completely new area of functionalities and improved my overall understanding and skills of implementing different controllers in a game.
+I previously had no experience with game development using VR controllers, so I learned a completely new area of functionalities and improved my overall understanding and skills of implementing different controllers in a game. I have generally only worked with keyboard and mouse input, so I learned how different input functions work and the differences in getting it to work.
 
 # Original project proposal:
 Learn music-making fundamentals by teaching a curious, freshly-landed alien about what music is!
