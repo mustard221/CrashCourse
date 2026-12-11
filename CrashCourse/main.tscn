@@ -137,7 +137,7 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -1.4982989, -0.076034784, -2.
 mesh = SubResource("PlaneMesh_l88ol")
 
 [node name="Beatmaker" type="Node3D" parent="." unique_id=1404177999]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73845994, 0.079797566, -0.038261414)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73845994, 0.007589519, 0.21336591)
 
 [node name="VolumeControl" parent="Beatmaker" unique_id=114390195 node_paths=PackedStringArray("audio_manager") instance=ExtResource("7_xuqvo")]
 transform = Transform3D(1, 0, 0, 0, 1.1924881e-08, 1, 0, -1, 1.1924881e-08, 1.1945865, 0.00535208, -0.8309888)
@@ -335,7 +335,7 @@ stream = ExtResource("20_ok6jj")
 stream = ExtResource("21_facbu")
 
 [node name="Alien" parent="." unique_id=1503073095 instance=ExtResource("8_5vw27")]
-transform = Transform3D(80, 0, 0, 0, 79.99972, -0.21169044, 0, 0.21169044, 79.99972, 0, -0.11901641, -1.8855094)
+transform = Transform3D(80, 0, 0, 0, 79.99972, -0.21169044, 0, 0.21169044, 79.99972, 0, -0.11901641, -1.8136703)
 
 [node name="DialogPlayer" type="Node" parent="." unique_id=2081281206 node_paths=PackedStringArray("vr_dialogue_panel", "_dialog_box_display_override")]
 script = ExtResource("5_7mycd")
@@ -370,7 +370,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="DialoguePanel" type="MeshInstance3D" parent="DialogueViewport" unique_id=1942386997]
-transform = Transform3D(0.9, 0, 0, 0, 0.4, 0, 0, 0, 1, 0, 0.43143702, -1.4571881)
+transform = Transform3D(0.9, 0, 0, 0, 0.4, 0, 0, 0, 1, 0, 0.9366169, -1.357052)
 mesh = SubResource("QuadMesh_l88ol")
 surface_material_override/0 = SubResource("StandardMaterial3D_xuqvo")
 
@@ -407,7 +407,7 @@ draw_pass_1 = SubResource("QuadMesh_xuqvo")
 environment = SubResource("Environment_xqvqk")
 
 [node name="1352FlyingSaucer" type="MeshInstance3D" parent="Environment" unique_id=1118930791]
-transform = Transform3D(0.021592127, -0.017481105, 0.011322145, 0.01855542, 0.02355289, 0.0009785794, -0.009459197, 0.006298585, 0.02776421, -1.5927961, -0.20216888, -4.690517)
+transform = Transform3D(0.021592125, -0.017481104, 0.011322144, 0.018555418, 0.023552889, 0.000978579, -0.009459197, 0.0062985853, 0.027764209, -1.5927961, -0.20216888, -4.690517)
 mesh = ExtResource("29_jq2sk")
 
 [node name="World stuff" type="Node3D" parent="Environment" unique_id=455357561]

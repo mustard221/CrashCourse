@@ -12,7 +12,31 @@ graph_data = {
 "dialog_key": "BASS_LESSON_DIALOG_12",
 "node_index": 12,
 "node_type": "dialogue_node",
-"offset": Vector2(4700, 1680),
+"offset": Vector2(4705, 1680),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["dialogue_node_27"]
+},
+"dialogue_node_27": {
+"char_expand": true,
+"character": "You",
+"dialog_key": "BASS_LESSON_DIALOG_27",
+"node_index": 27,
+"node_type": "dialogue_node",
+"offset": Vector2(5070, 1809),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["dialogue_node_28"]
+},
+"dialogue_node_28": {
+"char_expand": true,
+"character": "You",
+"dialog_key": "BASS_LESSON_DIALOG_28",
+"node_index": 28,
+"node_type": "dialogue_node",
+"offset": Vector2(5381, 2043),
 "portrait": "",
 "size": Vector2(250, 453),
 "to_dialog": "",
@@ -24,7 +48,7 @@ graph_data = {
 "dialog_key": "BASS_LESSON_DIALOG_8",
 "node_index": 8,
 "node_type": "dialogue_node",
-"offset": Vector2(4396, 1456),
+"offset": Vector2(4397, 1471),
 "portrait": "",
 "size": Vector2(250, 453),
 "to_dialog": "",
@@ -34,7 +58,7 @@ graph_data = {
 "extra_args": [],
 "node_index": 10,
 "node_type": "signal_node",
-"offset": Vector2(5020, 2020),
+"offset": Vector2(5715, 2239),
 "signal_id": "UNLOCK_SYNTH",
 "size": Vector2(193, 213),
 "to_dialog": "",
@@ -85,6 +109,30 @@ graph_data = {
 "to_dialog": "",
 "to_node": ["dialogue_node_3"]
 },
+"dialogue_node_22": {
+"char_expand": true,
+"character": "AlienDude",
+"dialog_key": "EXAMPLE_DIALOG_22",
+"node_index": 22,
+"node_type": "dialogue_node",
+"offset": Vector2(1382, 483),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["dialogue_node_4"]
+},
+"dialogue_node_23": {
+"char_expand": true,
+"character": "AlienDude",
+"dialog_key": "EXAMPLE_DIALOG_23",
+"node_index": 23,
+"node_type": "dialogue_node",
+"offset": Vector2(2011, 1006),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["dialogue_node_5"]
+},
 "dialogue_node_3": {
 "char_expand": true,
 "character": "AlienDude",
@@ -95,7 +143,7 @@ graph_data = {
 "portrait": "",
 "size": Vector2(250, 453),
 "to_dialog": "",
-"to_node": ["dialogue_node_4"]
+"to_node": ["dialogue_node_22"]
 },
 "dialogue_node_4": {
 "char_expand": true,
@@ -103,11 +151,11 @@ graph_data = {
 "dialog_key": "EXAMPLE_DIALOG_4",
 "node_index": 4,
 "node_type": "dialogue_node",
-"offset": Vector2(1400, 640),
+"offset": Vector2(1730, 689),
 "portrait": "",
 "size": Vector2(250, 453),
 "to_dialog": "",
-"to_node": ["dialogue_node_5"]
+"to_node": ["dialogue_node_23"]
 },
 "dialogue_node_5": {
 "char_expand": true,
@@ -115,7 +163,7 @@ graph_data = {
 "dialog_key": "EXAMPLE_DIALOG_5",
 "node_index": 5,
 "node_type": "dialogue_node",
-"offset": Vector2(1740, 820),
+"offset": Vector2(2355, 1239),
 "portrait": "",
 "size": Vector2(250, 453),
 "to_dialog": "",
@@ -125,7 +173,7 @@ graph_data = {
 "extra_args": [],
 "node_index": 1,
 "node_type": "signal_node",
-"offset": Vector2(2060, 1280),
+"offset": Vector2(2650, 1699),
 "signal_id": "REVEAL_BEATMAKER",
 "size": Vector2(182, 213),
 "to_dialog": "",
@@ -145,7 +193,7 @@ graph_data = {
 "extra_args": [],
 "node_index": 3,
 "node_type": "signal_node",
-"offset": Vector2(2320, 1180),
+"offset": Vector2(2945, 1813),
 "signal_id": "ALIEN_IDLE",
 "size": Vector2(182, 213),
 "to_dialog": "RHYTHM_LESSON",
@@ -168,29 +216,65 @@ graph_data = {
 "dialog_key": "MAIN_LESSON_DIALOG_10",
 "node_index": 10,
 "node_type": "dialogue_node",
-"offset": Vector2(8097, 2131),
+"offset": Vector2(8097, 2130),
 "portrait": "",
 "size": Vector2(250, 453),
 "to_dialog": "",
-"to_node": ["dialogue_node_19"]
+"to_node": ["dialogue_node_31"]
 },
 "dialogue_node_19": {
 "char_expand": true,
-"character": "",
+"character": "AlienDude",
 "dialog_key": "MAIN_LESSON_DIALOG_19",
 "node_index": 19,
 "node_type": "dialogue_node",
-"offset": Vector2(8527, 2203),
+"offset": Vector2(8841, 2396),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["dialogue_node_32"]
+},
+"dialogue_node_21": {
+"char_expand": true,
+"character": "",
+"dialog_key": "MAIN_LESSON_DIALOG_21",
+"node_index": 21,
+"node_type": "dialogue_node",
+"offset": Vector2(9508, 2519),
 "portrait": "",
 "size": Vector2(250, 453),
 "to_dialog": "",
 "to_node": ["signal_node_12"]
 },
+"dialogue_node_31": {
+"char_expand": true,
+"character": "You",
+"dialog_key": "MAIN_LESSON_DIALOG_31",
+"node_index": 31,
+"node_type": "dialogue_node",
+"offset": Vector2(8482, 2364),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["dialogue_node_19"]
+},
+"dialogue_node_32": {
+"char_expand": true,
+"character": "AlienDude",
+"dialog_key": "MAIN_LESSON_DIALOG_32",
+"node_index": 32,
+"node_type": "dialogue_node",
+"offset": Vector2(9157, 2483),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["dialogue_node_21"]
+},
 "signal_node_12": {
 "extra_args": [],
 "node_index": 12,
 "node_type": "signal_node",
-"offset": Vector2(8889, 2413),
+"offset": Vector2(9870, 2936),
 "signal_id": "MAIN_END",
 "size": Vector2(193, 213),
 "to_dialog": "",
@@ -219,15 +303,63 @@ graph_data = {
 "RHYTHM_LESSON": {
 "dialogue_node_11": {
 "char_expand": true,
-"character": "AlienDude",
+"character": "You",
 "dialog_key": "RHYTHM_LESSON_DIALOG_11",
 "node_index": 11,
 "node_type": "dialogue_node",
-"offset": Vector2(3780, 1540),
+"offset": Vector2(4109, 1938),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["dialogue_node_25"]
+},
+"dialogue_node_20": {
+"char_expand": true,
+"character": "AlienDude",
+"dialog_key": "RHYTHM_LESSON_DIALOG_20",
+"node_index": 20,
+"node_type": "dialogue_node",
+"offset": Vector2(5065, 2511),
 "portrait": "",
 "size": Vector2(250, 453),
 "to_dialog": "",
 "to_node": ["signal_node_5"]
+},
+"dialogue_node_24": {
+"char_expand": true,
+"character": "You",
+"dialog_key": "RHYTHM_LESSON_DIALOG_24",
+"node_index": 24,
+"node_type": "dialogue_node",
+"offset": Vector2(3780, 1660),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["dialogue_node_11"]
+},
+"dialogue_node_25": {
+"char_expand": true,
+"character": "You",
+"dialog_key": "RHYTHM_LESSON_DIALOG_25",
+"node_index": 25,
+"node_type": "dialogue_node",
+"offset": Vector2(4410, 2176),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["dialogue_node_26"]
+},
+"dialogue_node_26": {
+"char_expand": true,
+"character": "You",
+"dialog_key": "RHYTHM_LESSON_DIALOG_26",
+"node_index": 26,
+"node_type": "dialogue_node",
+"offset": Vector2(4712, 2431),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["dialogue_node_20"]
 },
 "dialogue_node_6": {
 "char_expand": true,
@@ -247,11 +379,11 @@ graph_data = {
 "dialog_key": "RHYTHM_LESSON_DIALOG_7",
 "node_index": 7,
 "node_type": "dialogue_node",
-"offset": Vector2(3500, 1320),
+"offset": Vector2(3498, 1318),
 "portrait": "",
 "size": Vector2(250, 453),
 "to_dialog": "",
-"to_node": ["dialogue_node_11"]
+"to_node": ["dialogue_node_24"]
 },
 "signal_node_4": {
 "extra_args": [],
@@ -267,7 +399,7 @@ graph_data = {
 "extra_args": [],
 "node_index": 5,
 "node_type": "signal_node",
-"offset": Vector2(4080, 1900),
+"offset": Vector2(5386, 2874),
 "signal_id": "UNLOCK_BASS",
 "size": Vector2(182, 213),
 "to_dialog": "",
@@ -277,7 +409,7 @@ graph_data = {
 "extra_args": [],
 "node_index": 8,
 "node_type": "signal_node",
-"offset": Vector2(4320, 1960),
+"offset": Vector2(5614, 2963),
 "signal_id": "ALIEN_IDLE",
 "size": Vector2(182, 213),
 "to_dialog": "RHYTHM_LESSON",
@@ -324,11 +456,11 @@ graph_data = {
 "dialog_key": "SYNTH_LESSON_DIALOG_15",
 "node_index": 15,
 "node_type": "dialogue_node",
-"offset": Vector2(6280, 1320),
+"offset": Vector2(6211, 1274),
 "portrait": "",
 "size": Vector2(250, 453),
 "to_dialog": "",
-"to_node": ["dialogue_node_16"]
+"to_node": ["dialogue_node_29"]
 },
 "dialogue_node_16": {
 "char_expand": true,
@@ -336,7 +468,7 @@ graph_data = {
 "dialog_key": "SYNTH_LESSON_DIALOG_16",
 "node_index": 16,
 "node_type": "dialogue_node",
-"offset": Vector2(6602, 1413),
+"offset": Vector2(7219, 1280),
 "portrait": "",
 "size": Vector2(250, 453),
 "to_dialog": "",
@@ -348,7 +480,7 @@ graph_data = {
 "dialog_key": "SYNTH_LESSON_DIALOG_17",
 "node_index": 17,
 "node_type": "dialogue_node",
-"offset": Vector2(6944, 1486),
+"offset": Vector2(7561, 1353),
 "portrait": "",
 "size": Vector2(250, 453),
 "to_dialog": "",
@@ -360,11 +492,35 @@ graph_data = {
 "dialog_key": "SYNTH_LESSON_DIALOG_18",
 "node_index": 18,
 "node_type": "dialogue_node",
-"offset": Vector2(7252, 1674),
+"offset": Vector2(7869, 1541),
 "portrait": "",
 "size": Vector2(250, 453),
 "to_dialog": "",
 "to_node": ["signal_node_11"]
+},
+"dialogue_node_29": {
+"char_expand": true,
+"character": "You",
+"dialog_key": "SYNTH_LESSON_DIALOG_29",
+"node_index": 29,
+"node_type": "dialogue_node",
+"offset": Vector2(6529, 1379),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["dialogue_node_30"]
+},
+"dialogue_node_30": {
+"char_expand": true,
+"character": "You",
+"dialog_key": "SYNTH_LESSON_DIALOG_30",
+"node_index": 30,
+"node_type": "dialogue_node",
+"offset": Vector2(6858, 1375),
+"portrait": "",
+"size": Vector2(250, 453),
+"to_dialog": "",
+"to_node": ["dialogue_node_16"]
 },
 "dialogue_node_9": {
 "char_expand": true,
@@ -382,7 +538,7 @@ graph_data = {
 "extra_args": [],
 "node_index": 11,
 "node_type": "signal_node",
-"offset": Vector2(7719, 1993),
+"offset": Vector2(8349, 1750),
 "signal_id": "UNLOCK_MAIN",
 "size": Vector2(193, 213),
 "to_dialog": "",
@@ -411,7 +567,15 @@ graph_data = {
 }
 dialogs = {
 "BASS_LESSON_DIALOG_12": {
-"default": "[font_size=24]In music, you can layer different sounds and patterns over each other to create a more compelling sound. I can show you more!",
+"default": "[font_size=24]When making music, you can layer different sounds and patterns ",
+"en": ""
+},
+"BASS_LESSON_DIALOG_27": {
+"default": "[font_size=24]over each other to create a more compelling sound.",
+"en": ""
+},
+"BASS_LESSON_DIALOG_28": {
+"default": "[font_size=24] I can show you more!",
 "en": ""
 },
 "BASS_LESSON_DIALOG_8": {
@@ -426,12 +590,20 @@ dialogs = {
 "default": "[font_size=24]I have come to earth on a very important mission.",
 "en": ""
 },
+"EXAMPLE_DIALOG_22": {
+"default": "[font_size=24]I yearn to learn more of this.",
+"en": ""
+},
+"EXAMPLE_DIALOG_23": {
+"default": "[font_size=24]I believe that you could be of assistance to me.",
+"en": ""
+},
 "EXAMPLE_DIALOG_3": {
 "default": "[font_size=24]I have heard tales of the strange concept of... \"music\". I yearn to learn more of this.",
 "en": ""
 },
 "EXAMPLE_DIALOG_4": {
-"default": "[font_size=24]I have found a peculiar device that emits strange sounds, I believe that you could be of assistance to me.",
+"default": "[font_size=24]I have found a device that emits strange sounds. ",
 "en": ""
 },
 "EXAMPLE_DIALOG_5": {
@@ -439,15 +611,46 @@ dialogs = {
 "en": ""
 },
 "MAIN_LESSON_DIALOG_10": {
-"default": "[font_size=24]Once you have enough sounds that work together, you create what's called a song! These can include verses, as we mentioned before, rhythm, melodies, lyrics, instruments and much more.",
+"default": "[font_size=24]Once you have enough sounds that work together, you can create what's called a song, or a piece! ",
 "en": ""
 },
 "MAIN_LESSON_DIALOG_19": {
-"default": "[font_size=24]I am really liking these \"music\" and \"song\" concepts, I will have to create some repeating sounds and investigate more myself!",
+"default": "[font_size=24]I am really liking these \"music\" and \"song\" concepts, ",
+"en": ""
+},
+"MAIN_LESSON_DIALOG_21": {
+"default": "[wave][font_size=26]Feel free to play around and make your own music, all you need is basic knowledge and tools to start creating![/wave]",
+"en": ""
+},
+"MAIN_LESSON_DIALOG_31": {
+"default": "[font_size=24]These can include verses, as we mentioned before, rhythm, melodies, lyrics, instruments and much more.",
+"en": ""
+},
+"MAIN_LESSON_DIALOG_32": {
+"default": "[font_size=24]I will have to create some repeating sounds and investigate more myself!",
 "en": ""
 },
 "RHYTHM_LESSON_DIALOG_11": {
+"default": "[font_size=24]
+The \"speed\" of these beats and patterns would be referred to with the word \"tempo\". ",
+"en": ""
+},
+"RHYTHM_LESSON_DIALOG_20": {
 "default": "[font_size=24]Hm, very interesting...",
+"en": ""
+},
+"RHYTHM_LESSON_DIALOG_24": {
+"default": "[font_size=24]We arrange these particular sounds into a pattern to create a beat.",
+"en": ""
+},
+"RHYTHM_LESSON_DIALOG_25": {
+"default": "[font_size=24]
+This is the speed at which music is or ought to be played,",
+"en": ""
+},
+"RHYTHM_LESSON_DIALOG_26": {
+"default": "[font_size=24]
+ this is a descriptor people use when putting these sounds together.",
 "en": ""
 },
 "RHYTHM_LESSON_DIALOG_6": {
@@ -455,7 +658,7 @@ dialogs = {
 "en": ""
 },
 "RHYTHM_LESSON_DIALOG_7": {
-"default": "[font_size=24]That would be what we call rhythm! We arrange these particular sounds into a pattern to create a beat.",
+"default": "[font_size=24]That would be what we call rhythm! ",
 "en": ""
 },
 "SYNTH_LESSON_DIALOG_13": {
@@ -467,7 +670,7 @@ dialogs = {
 "en": ""
 },
 "SYNTH_LESSON_DIALOG_15": {
-"default": "[font_size=24]While rhythm is the repetition of sounds, pauses and moments, looping would refer to the repetition of a particular section of sound material, for example, a short phrase from a song, or even an entire verse.",
+"default": "[font_size=24]While rhythm is the repetition of sounds, pauses and moments, ",
 "en": ""
 },
 "SYNTH_LESSON_DIALOG_16": {
@@ -480,6 +683,14 @@ dialogs = {
 },
 "SYNTH_LESSON_DIALOG_18": {
 "default": "[font_size=24]I think I am beginning to understand...",
+"en": ""
+},
+"SYNTH_LESSON_DIALOG_29": {
+"default": "[font_size=24]looping would refer to the repetition of a particular section of sound material,",
+"en": ""
+},
+"SYNTH_LESSON_DIALOG_30": {
+"default": "[font_size=24] for example, a short phrase from a song, or even an entire verse.",
 "en": ""
 },
 "SYNTH_LESSON_DIALOG_9": {
@@ -509,6 +720,10 @@ characters = {
 }
 },
 "MAIN_LESSON": {
+"AlienDude": {
+"path": "res://AlienDude.tres",
+"uid": 4575469034675242011
+},
 "You": {
 "path": "res://You.tres",
 "uid": 3449239833824728362

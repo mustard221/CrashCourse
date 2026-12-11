@@ -31,7 +31,6 @@ var active_players = [null, null, null, null]
 
 
 func _ready():
-	print("AudioManager ready: ", audio_players)
 	for row in range(timers.size()):
 		loop_beats.append(
 			timers[row].wait_time * tempo_bpm / 60.0
