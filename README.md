@@ -4,8 +4,11 @@
 ## Solo project
 
 # Video
----
+[![YouTube](https://i9.ytimg.com/vi/9EN_sSGgAuQ/mqdefault.jpg?sqp=CKy-8NgG-oaymwEmCMACELQB8quKqQMa8AEB-AH-DoACuAiKAgwIABABGD8gZShLMA8=&rs=AOn4CLBv9tieJ2jVUoVE6XrZWFcDqK_Oqg)](https://youtu.be/9EN_sSGgAuQ)
+
 # Description of project:
+Crash Course is an interactive VR music-learning experience where players are introduced to the fundamentals of music creation through the eyes of a curious alien who has just crash-landed on Earth. As the alien discovers music for the first time, players help guide it through a hands-on introduction to rhythm, beats, sound layering and looping. Through a series of sounds and interactive buttons on a music-making device, players can experiment with different sounds, create their own beats and combine audio loops to build different musical pieces.
+Designed with a fun, stylised low-poly aesthetic, Crash Course aims to make music creation approachable and enjoyable, encouraging players to experiment, explore their creativity and learn through interaction.
 
 # Instructions for use:
 Simply use the VR controller triggers to interact using the pointers.
